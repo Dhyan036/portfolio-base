@@ -37,7 +37,8 @@
   position: absolute;
   inset: -20px -6vw -30px;
   z-index: -1;
-  background: url("../images/tesla.jpg") center right / cover no-repeat;
+  /* No artwork ships in the base; swap in your own texture or leave it flat. */
+  background: none;
   opacity: 0.28;
   -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.4) 58%, rgba(0, 0, 0, 0) 100%);
   mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.4) 58%, rgba(0, 0, 0, 0) 100%);
