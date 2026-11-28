@@ -1,0 +1,35 @@
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+# Never commit API keys, service-account JSON, tokens or local env files.
+.env
+.env.*
+*.key
+*.pem
+*-key.txt
+secrets/
+resend-key.txt
+
+# ─── Personal media and assets ────────────────────────────────────────────────
+# Photos, videos, résumés, generated share cards and every other original asset
+# stay on your machine. The site reads them at runtime; git only carries code.
+images/
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.psd
+*.ai
+*.blend
+
+# ─── Local tooling / QA ───────────────────────────────────────────────────────
+node_modules/
+.freebuff/
+.preview/
+.cloud-attachments/
+screenshots/
+tools/legacy/
+*.log
+
+# ─── OS / editor noise ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

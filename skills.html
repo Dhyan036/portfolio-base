@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPO/skills.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+  <title>Engineering Skills — Your Name</title>
+  <meta name="description" content="Five engineering disciplines — robotics, embedded systems, electronics, mechanical design and software — with every capability linked to the projects where it was used.">
+
+  <meta property="og:title" content="Engineering Skills — Your Name">
+  <meta property="og:description" content="Disciplines cross-linked to real project work, not proficiency scores.">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg?v=3">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-15">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-11-16">
+  <!-- Global typography system -->
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+</head>
+<body class="skills-page platform-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <header class="platform-head">
+        <div class="platform-kicker">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Competencies</span>
+          <span aria-hidden="true">//</span>
+          <span>Cross-linked to the archive</span>
+        </div>
+        <h1>Engineering skills</h1>
+        <p>
+          Five disciplines, and the projects where each capability was actually used. No score
+          bars — the evidence is the build. Visual records use only original project photography
+          and CAD; where an authentic image does not exist, the capability remains text-only.
+        </p>
+      </header>
+
+      <div id="skills-index" aria-live="polite">
+        <p class="mono text-muted">Loading skills&hellip;</p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-11-25b"></script>
+  <script src="data/data-store.js?v=2026-11-15"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-15"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+  <script src="data/content-store.js?v=2026-11-15"></script>
+  <script src="modules/gallery/lightbox.js?v=2026-11-16"></script>
+  <script src="modules/skills/skills-index.js?v=2026-11-16"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>

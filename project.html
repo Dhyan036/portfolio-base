@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+  <!-- build-pages:meta:start -->
+  <title>Project Documentation — Your Name</title>
+  <meta name="description" content="Engineering documentation for Your Name's projects: overview, concept, architecture, development, testing, media, build log and current status.">
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPO/project.html">
+
+  <meta property="og:title" content="Project Documentation — Your Name">
+  <meta property="og:description" content="How the builds were made: architecture, development records, test notes and build logs.">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg?v=3">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- build-pages:meta:end -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-15">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+  <!-- Global typography system -->
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+</head>
+<body class="doc-page platform-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <article id="project-detail-container" aria-label="Project technical documentation">
+        <div style="padding: 48px 0; text-align: center;">
+          <p class="mono text-muted">LOADING PROJECT DOCUMENTATION&hellip;</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-11-25b"></script>
+  <script src="data/data-store.js?v=2026-11-15"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-15"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+  <script src="modules/projects/project-detail-renderer.js?v=2026-11-15"></script>
+  <script src="modules/gallery/lightbox.js?v=2026-11-15"></script>
+  <script src="modules/projects/project-manager.js?v=2026-11-15"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>

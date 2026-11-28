@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPO/timeline.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+  <title>Concurrent Project Timeline — Your Name Robotics</title>
+  <meta name="description" content="Interactive horizontal engineering timeline: robotics projects, recorded milestones, project durations, and overlapping R&amp;D cycles read left to right.">
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Concurrent Project Timeline — Your Name">
+  <meta property="og:description" content="Visualizing simultaneous multi-disciplinary execution: 6-DOF manipulators, FOC motor control, autonomous rovers, and modular swarms.">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg?v=3">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-08">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+  <!-- Global typography system -->
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+  <link rel="stylesheet" href="styles/timeline-horizontal.css?v=2026-11-16h">
+</head>
+<body class="timeline-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Shared Header -->
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <section class="reveal" style="padding: 40px 0 24px 0; border-bottom: 1px solid var(--border); margin-bottom: 32px;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <div class="mono text-muted" style="font-size: 0.8125rem; margin-bottom: 6px; letter-spacing: 0.04em;">CHRONOLOGY // HORIZONTAL ENGINEERING TIMELINE</div>
+            <h1 style="font-size: 2.3rem; letter-spacing: -0.02em; font-weight: 600;">Concurrent Project Timeline</h1>
+            <p style="color: var(--text-secondary); max-width: 680px; margin-top: 8px; line-height: 1.65;">
+              A single chronology running left to right through mechanical design, power electronics, firmware, and fabrication. Duration rails show each project&rsquo;s span; circular markers mark recorded milestones. Hover or tap a marker to inspect its dates, status, and documentation.
+            </p>
+          </div>
+          <div>
+            <a href="projects.html" class="btn btn-sm btn-mono btn-secondary">
+              &larr; SWITCH TO CARD VIEW
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Timeline Controls Bar -->
+      <section class="reveal timeline-controls" aria-label="Timeline navigation and filter controls">
+        <!-- Zoom Preset Switcher -->
+        <div class="filter-group">
+          <span class="filter-label">Time Window:</span>
+          <div class="zoom-controls">
+            <button class="filter-btn active" data-timeline-zoom="ALL" aria-label="Show all timeline history">ALL</button>
+            <button class="filter-btn" data-timeline-zoom="1Y" aria-label="Show past 1 year">1 YEAR</button>
+            <button class="filter-btn" data-timeline-zoom="6M" aria-label="Show past 6 months">6 MONTHS</button>
+          </div>
+        </div>
+
+        <!-- Tag Filters -->
+        <div class="filter-group">
+          <span class="filter-label">Domain:</span>
+          <button class="filter-btn active" data-tl-tag="ALL">ALL</button>
+          <button class="filter-btn" data-tl-tag="Robotics">ROBOTICS</button>
+          <button class="filter-btn" data-tl-tag="Embedded">EMBEDDED</button>
+          <button class="filter-btn" data-tl-tag="Control">CONTROL</button>
+          <button class="filter-btn" data-tl-tag="Fabrication">FABRICATION</button>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="filter-group">
+          <span class="filter-label">Status:</span>
+          <button class="filter-btn active" data-tl-status="ALL">ALL</button>
+          <button class="filter-btn" data-tl-status="Active">ACTIVE</button>
+          <button class="filter-btn" data-tl-status="Completed">COMPLETED</button>
+          <button class="filter-btn" data-tl-status="Paused">PAUSED</button>
+          <button class="filter-btn" data-tl-status="Discontinued">DISCONTINUED</button>
+          <button class="filter-btn" data-tl-status="Planned">PLANNED</button>
+        </div>
+
+      </section>
+
+      <!-- Horizontal engineering timeline (rendered from projects.json) -->
+      <section class="reveal" id="timeline-main-container" aria-label="Horizontal engineering timeline">
+        <div style="padding: 32px 0; text-align: center;">
+          <p class="mono text-muted">LOADING TIMELINE&hellip;</p>
+        </div>
+      </section>
+
+      <!-- Status legend below the graphical timeline -->
+      <div class="tlx-legend" aria-label="Timeline status legend">
+        <span class="tlx-legend-item" data-status="completed"><span class="tlx-swatch"></span>COMPLETED</span>
+        <span class="tlx-legend-item" data-status="active"><span class="tlx-swatch"></span>ACTIVE / ONGOING</span>
+        <span class="tlx-legend-item" data-status="paused"><span class="tlx-swatch"></span>PAUSED</span>
+        <span class="tlx-legend-item" data-status="discontinued"><span class="tlx-swatch"></span>DISCONTINUED</span>
+        <span class="tlx-legend-item" data-status="planned"><span class="tlx-swatch"></span>PLANNED</span>
+        <span class="tlx-legend-key"><span class="tlx-key-line"></span>DURATION</span>
+        <span class="tlx-legend-key"><span class="tlx-key-dot"></span>MILESTONE</span>
+        <span class="tlx-legend-key"><span class="tlx-key-today"></span>TODAY</span>
+      </div>
+
+      <!-- Milestone ledger: dated project milestones plus verified recognition -->
+      <section class="reveal" style="margin-top: 56px;" aria-labelledby="ledger-title">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-index">LEDGER</span>
+            <h2 id="ledger-title" style="font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.3rem); letter-spacing: -0.02em;">Milestone ledger</h2>
+          </div>
+          <p class="section-desc" style="margin: 0;">Dated entries from the project archive, plus education and recognition. Undated facts stay undated.</p>
+        </div>
+        <div id="timeline-ledger" aria-live="polite">
+          <p class="mono text-muted">Loading milestones&hellip;</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Scripts - Using modular architecture -->
+  <script src="config/app.config.js"></script>
+  <script src="data/data-store.js"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-08"></script>
+  <script src="modules/filters/filter-manager.js?v=2026-11-08"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+  <script src="data/content-store.js?v=2026-11-15"></script>
+  <script src="modules/projects/project-manager.js?v=2026-11-15"></script>
+  <script src="modules/timeline/horizontal-timeline.js?v=2026-11-17"></script>
+  <script src="modules/timeline/timeline-ledger.js?v=2026-11-15"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>

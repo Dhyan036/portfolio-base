@@ -1,0 +1,209 @@
+/* ==================================================================
+   GALLERY MAP - POLAROID PRINTS
+   The frame is added around the photo; the photo keeps its natural
+   pixel size. Layout packs the framed box, so no-overlap still holds.
+   --side and --bottom are set per print by the renderer.
+   ================================================================== */
+
+.gl-photo {
+  position: absolute;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: grab;
+  transform-origin: 50% 50%;
+}
+
+.gl-photo .polaroid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  background: #fbf9f3;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.gl-photo .polaroid img {
+  display: block;
+  max-width: none;
+  max-height: none;
+  /* Pressing a photo should pan the map, never start a native image drag. */
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gl-photo .polaroid figcaption {
+  position: absolute;
+  left: var(--side, 0px);
+  right: var(--side, 0px);
+  bottom: 0;
+  height: var(--bottom, 0px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  font-family: 'Caveat', 'Bradley Hand', 'Segoe Script', cursive;
+  font-size: calc(var(--bottom, 0px) * 0.38);
+  line-height: 1.05;
+  color: #3a3a3a;
+}
+
+.gl-photo .polaroid .note {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.gl-photo .polaroid time {
+  font-size: 0.8em;
+}
+
+/* Hover is applied by the gallery module (tilt follows the pointer) */
+.gl-photo.is-hover .polaroid,
+.gl-photo.gl-video:hover .polaroid {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 18px 44px rgba(0, 0, 0, 0.26);
+}
+
+/* Video prints: same frame as the photos, a player instead of the picture.
+   The player ignores the pointer until the print is zoomed in far enough to
+   use its playback bar, so dragging still pans the map. */
+.gl-photo.gl-video {
+  cursor: inherit;
+}
+
+.gl-video-mount {
+  position: relative;
+  display: block;
+  background: #101010;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The mount is the 16:9 picture area, so the player fills it edge to edge:
+   no letterboxing, and nothing can spill onto the neighbouring prints. */
+.gl-video-mount iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gl-video .polaroid {
+  overflow: hidden;
+}
+
+.gl-video.has-controls .gl-video-mount {
+  pointer-events: auto;
+}
+
+.gl-video-badge {
+  position: absolute;
+  left: calc(var(--side, 0px) + 10px);
+  top: calc(var(--side, 0px) + 10px);
+  max-width: calc(100% - var(--side, 0px) * 2 - 20px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 2px 7px;
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--side, 0px) * 0.2 + 9px);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #fbf9f3;
+  background: rgba(16, 16, 16, 0.72);
+  pointer-events: none;
+}
+
+.gl-video.has-controls .gl-video-badge {
+  opacity: 0;
+}
+
+/* A clip from the project folder: a plain <video> in the same frame as the
+   photographs. It plays itself, muted and looping, and never takes the
+   pointer, so dragging still pans the map across it. */
+.gl-photo.gl-clip {
+  cursor: inherit;
+}
+
+.gl-clip-video {
+  position: relative;
+  display: block;
+  background: #101010;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* A Telegram print keeps the post's own preview image and a link out to
+   Telegram underneath the widget. A blocked channel, a deleted post or a
+   widget that never arrives therefore still leaves the post on the wall
+   instead of an empty dark frame. */
+.gl-telegram-stage {
+  position: relative;
+  display: block;
+}
+
+.gl-telegram-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #101010;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+/* The widget is on screen, so its card takes the print over. */
+.gl-telegram.is-live .gl-telegram-fallback {
+  display: none;
+}
+
+.gl-telegram-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gl-telegram-open {
+  position: absolute;
+  left: calc(var(--side, 0px) * 0.12);
+  bottom: calc(var(--side, 0px) * 0.12);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 2px 7px;
+  font-family: var(--font-mono, monospace);
+  font-size: calc(var(--side, 0px) * 0.2 + 9px);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #fbf9f3;
+  background: rgba(16, 16, 16, 0.72);
+}
+
+/* No preview to show: the print names itself instead of staying blank. */
+.gl-telegram-fallback.is-bare .gl-telegram-open {
+  position: static;
+  background: none;
+}
+
+/* Like the print itself, the link answers only once the print is zoomed far
+   enough to be used; below that a press pans the map. */
+.gl-telegram:not(.is-live).has-controls .gl-telegram-fallback {
+  pointer-events: auto;
+}
+
+[data-theme="dark"] .gl-photo .polaroid {
+  background: #efebe2;
+}
+
+[data-theme="dark"] .gl-photo .polaroid figcaption {
+  color: #2f2f2f;
+}

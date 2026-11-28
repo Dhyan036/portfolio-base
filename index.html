@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+  <title>Your Name — Engineering Portfolio</title>
+
+  <meta name="description" content="Portfolio of Your Name: projects, field notes and the process behind them.">
+
+  <meta property="og:title" content="Your Name — Engineering Portfolio">
+  <meta property="og:description" content="Projects, field notes and the process behind them.">
+  <meta property="og:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Your Name — Engineering Portfolio">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-15">
+  <link rel="stylesheet" href="styles/home.css?v=2026-12-05d">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Your Name","url":"https://YOUR-USERNAME.github.io/YOUR-REPO/","image":"https://YOUR-USERNAME.github.io/YOUR-REPO/images/og-image.jpg","jobTitle":"Engineer","description":"Portfolio of Your Name: projects, field notes and the process behind them."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Your Name — Engineering Portfolio","url":"https://YOUR-USERNAME.github.io/YOUR-REPO/","inLanguage":"en","author":{"@type":"Person","name":"Your Name"}}</script>
+
+</head>
+<body class="home">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+
+      <!-- ── HERO ───────────────────────────────────────────────────────── -->
+      <section class="hero reveal" id="about-bio" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="eyebrow-mark" aria-hidden="true"></span>
+            Your Discipline
+          </p>
+
+          <h1 id="hero-title" class="hero-name">Your Name</h1>
+
+          <p class="hero-lead">
+            One or two sentences on what you build and what you care about. Keep it concrete:
+            the thing you make, the part of it that is hard, and why you keep doing it.
+          </p>
+
+          <p class="hero-body">
+            A second paragraph for the background &mdash; where you study or work, and the kind of
+            problem you keep coming back to. This text is yours; it is the first thing a visitor
+            reads, so write it in your own voice.
+          </p>
+
+          <div class="hero-actions">
+            <a href="projects.html" class="btn btn-primary btn-mono" id="btn-hero-projects">
+              <span>Explore projects</span> <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="timeline.html" class="btn btn-secondary btn-mono" id="btn-hero-timeline">
+              <span>My journey</span> <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="contact.html" class="btn btn-secondary btn-mono" id="btn-hero-contact">
+              <span>Contact</span> <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+
+          <p class="hero-status">
+            <span>On the bench</span>
+            Replace this line with what you are building this month
+          </p>
+        </div>
+
+        <figure class="hero-fig">
+          <div class="hero-fig-frame">
+            <img src="assets/placeholder.svg" alt="Portrait of Your Name" width="1088" height="816" fetchpriority="high">
+          </div>
+        </figure>
+      </section>
+
+      <!-- ── 01 CURRENTLY ON THE BENCH ──────────────────────────────────── -->
+
+      <section class="sec reveal" id="bench-now" aria-labelledby="bench-now-title">
+
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="projects.html">Project archive <span aria-hidden="true">&nearr;</span></a>
+
+        </div>
+
+        <div class="sec-intro reveal-child">
+
+          <h2 class="sec-title" id="bench-now-title">Currently on the bench</h2>
+
+        </div>
+
+        <div id="bench-now-list" class="reveal-child" aria-live="polite">
+
+          <p class="mono text-muted">Loading active projects&hellip;</p>
+
+        </div>
+
+      </section>
+
+      <!-- ── 02 SELECTED WORK ───────────────────────────────────────────── -->
+
+      <section class="sec reveal" id="work" aria-labelledby="work-title">
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="projects.html">Project archive <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <div class="sec-intro reveal-child">
+          <h2 class="sec-title" id="work-title">Selected work</h2>
+
+        </div>
+
+        <div id="selected-work" class="reveal-child" aria-live="polite">
+
+          <p class="mono text-muted">Loading selected projects&hellip;</p>
+
+        </div>
+      </section>
+
+      <!-- ── 03 ENGINEERING TIMELINE ────────────────────────────────────── -->
+
+      <section class="sec reveal" id="journey" aria-labelledby="journey-title">
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="timeline.html">Full timeline <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <div class="sec-intro reveal-child">
+          <h2 class="sec-title" id="journey-title">The journey so far</h2>
+        </div>
+
+        <div class="timeline-panel reveal-child">
+          <div id="timeline-mini-preview" class="timeline-viewport" style="min-height: 230px;"></div>
+          <div class="timeline-foot">
+            <span>Month-level resolution &middot; overlapping rows</span>
+            <a href="timeline.html">Open the full timeline &rarr;</a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── 04 FIELD NOTES / JOURNAL ───────────────────────────────────── -->
+
+      <section class="sec reveal" id="notes" aria-labelledby="notes-title">
+
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="journal.html">The journal <span aria-hidden="true">&nearr;</span></a>
+
+        </div>
+
+        <div class="sec-intro reveal-child">
+          <h2 class="sec-title" id="notes-title">Notes from the bench</h2>
+
+        </div>
+
+        <div id="home-journal" class="reveal-child" aria-live="polite">
+
+          <p class="mono text-muted">Loading field notes&hellip;</p>
+
+        </div>
+      </section>
+
+      <!-- ── 05 ENGINEERING SKILLS ──────────────────────────────────────── -->
+
+      <section class="sec reveal" id="skills" aria-labelledby="skills-title">
+
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="skills.html">Full skills index <span aria-hidden="true">&nearr;</span></a>
+
+        </div>
+
+        <div class="sec-intro reveal-child">
+
+          <h2 class="sec-title" id="skills-title">Disciplines &amp; evidence</h2>
+
+        </div>
+
+        <div id="home-skills" class="reveal-child" aria-live="polite">
+
+          <p class="mono text-muted">Loading skills&hellip;</p>
+
+        </div>
+
+      </section>
+
+      <!-- ── 06 GALLERY ─────────────────────────────────────────────────── -->
+
+      <section class="sec reveal" id="bench" aria-labelledby="bench-title">
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="gallery.html">Open the gallery <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <div class="sec-intro reveal-child">
+          <h2 class="sec-title" id="bench-title">Between sketch and finished part</h2>
+        </div>
+
+        <div class="bench">
+          <figure class="b1 reveal-child">
+            <img src="assets/placeholder.svg" alt="Workbench photograph one" width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <figure class="b2 reveal-child">
+            <img src="assets/placeholder.svg" alt="Workbench photograph two" width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+          <figure class="b3 reveal-child">
+            <img src="assets/placeholder.svg" alt="Workbench photograph three" width="1400" height="874" loading="lazy" decoding="async">
+          </figure>
+          <figure class="b4 reveal-child">
+            <img src="assets/placeholder.svg" alt="Workbench photograph four" width="1400" height="1050" loading="lazy" decoding="async">
+          </figure>
+        </div>
+      </section>
+
+      <!-- ── 07 EDUCATION ───────────────────────────────────────────────── -->
+
+      <section class="sec reveal" id="education" aria-labelledby="education-title">
+        <div class="sec-meta reveal-child">
+
+          <a class="sec-jump" href="education.html">Credentials <span aria-hidden="true">&nearr;</span></a>
+        </div>
+
+        <div class="sec-intro reveal-child">
+          <h2 class="sec-title" id="education-title">School</h2>
+        </div>
+
+        <div class="edu">
+          <a class="edu-row reveal-child" href="education.html">
+            <span class="edu-years">20XX &mdash; 20XX</span>
+            <div>
+              <h3>Your Degree</h3>
+              <p>Your University &mdash; the subjects that actually shaped how you work.</p>
+            </div>
+            <span class="edu-meta">Class of 20XX</span>
+          </a>
+
+          <a class="edu-row reveal-child" href="education.html">
+            <span class="edu-years">20XX &mdash; 20XX</span>
+            <div>
+              <h3>Your Previous Qualification</h3>
+              <p>Your School or Board &mdash; the practical foundation you built on.</p>
+            </div>
+            <span class="edu-meta">Completed</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ── 08 CONTACT ─────────────────────────────────────────────────── -->
+
+      <section class="contact-band reveal" id="contact" aria-labelledby="contact-title">
+        <div>
+
+          <h2 id="contact-title">Let's build something.</h2>
+        </div>
+
+        <div class="contact-side">
+          <p>
+            If you are working on something adjacent &mdash; or you just want to compare notes on a
+            build &mdash; my inbox is open.
+          </p>
+          <a class="contact-email" href="mailto:you@example.com">you@example.com</a>
+          <div class="contact-links">
+            <a href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub &nearr;</a>
+            <a href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+            <a href="contact.html">Contact page &rarr;</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-11-25b"></script>
+  <script src="data/data-store.js?v=2026-11-15"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-15"></script>
+  <script src="modules/filters/filter-manager.js?v=2026-11-15"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+
+  <script src="data/content-store.js?v=2026-11-17"></script>
+
+  <script src="modules/projects/project-manager.js?v=2026-11-15"></script>
+  <script src="modules/home/home-platform.js?v=2026-11-15b"></script>
+
+  <script src="modules/timeline/timeline-manager.js?v=2026-12-02"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>
