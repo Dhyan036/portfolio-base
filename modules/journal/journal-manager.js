@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — FIELD NOTES
+ * DHYANESH PORTFOLIO — FIELD NOTES
  * Renders the engineering journal index and article pages from data/journal.json.
  * Entries are structured blocks rendered by ContentBlocks. Only entries with a
  * slug, title and published status are exposed; drafts never reach the DOM.
@@ -579,7 +579,7 @@ const JournalManager = (function () {
         '<h1>' + esc(entry.title) + '</h1>' +
         '<p class="fn-article-deck">' + esc(entry.subtitle || entry.summary || '') + '</p>' +
         '<div class="fn-byline">' +
-          '<div><span class="fn-label">Written by</span><span>' + esc(entry.author || 'Your Name') + '</span></div>' +
+          '<div><span class="fn-label">Written by</span><span>' + esc(entry.author || 'Dhyanesh') + '</span></div>' +
           '<div><span class="fn-label">Published</span><time datetime="' + esc(isoDate(entry.date)) + '">' + esc(fmtDate(entry.date)) + '</time></div>' +
           '<div><span class="fn-label">Reading time</span><span>' + esc(readingLabel(entry)) + '</span></div>' +
           (reference ? '<div><span class="fn-label">Project</span>' + (reference.href ? '<a href="' + esc(reference.href) + '">' + esc(reference.name) + '</a>' : '<span>' + esc(reference.name) + '</span>') + '</div>' : '') +
@@ -606,7 +606,7 @@ const JournalManager = (function () {
           '<div class="entry-tags">' + (entry.tags || []).map(function (tag) { return '<span class="tag">' + esc(tag) + '</span>'; }).join('') + '</div>' +
         '</div>' +
         (reference ? renderProjectCard(entry, projects) : '') +
-        '<div class="entry-sharing"><span class="fn-label">Cite this note</span><span class="entry-cite">Your Name, “' + esc(entry.title) + '”, Field Notes, ' + esc(fmtDateLong(entry.date)) + '.</span></div>' +
+        '<div class="entry-sharing"><span class="fn-label">Cite this note</span><span class="entry-cite">Dhyanesh, “' + esc(entry.title) + '”, Field Notes, ' + esc(fmtDateLong(entry.date)) + '.</span></div>' +
       '</footer>' +
       renderRelated(entry, list) +
       ((newer || older) ? '<nav class="entry-pager" aria-label="Field note navigation">' +

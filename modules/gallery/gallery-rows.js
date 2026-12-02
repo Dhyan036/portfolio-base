@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — GALLERY 1: ROW REEL
+ * DHYANESH PORTFOLIO — GALLERY 1: ROW REEL
  *
  * A second way to read the photo archive. The screen is divided into three
  * rows; every project owns one row and its photos stream past horizontally

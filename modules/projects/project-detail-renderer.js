@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — PROJECT DOCUMENTATION TEMPLATE
+ * DHYANESH PORTFOLIO — PROJECT DOCUMENTATION TEMPLATE
  * Renders the project detail page from projects.json. Sections without content
  * are hidden. Nothing is inferred: missing facts are labelled as not recorded.
  */
@@ -37,6 +37,25 @@ const ProjectDetail = (function () {
 
   function safeExternal(url) {
     return /^https?:\/\//i.test(String(url || '')) ? ContentBlocks.safeUrl(url) : '';
+  }
+
+  function videoEmbed(url) {
+    const value = String(url || '');
+    let id = '';
+    const youtube = value.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{6,})/i);
+    const vimeo = value.match(/vimeo\.com\/(?:video\/)?(\d{6,})/i);
+    if (youtube) {
+      id = youtube[1];
+      return {
+        src: 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0',
+        watch: 'https://www.youtube.com/watch?v=' + id
+      };
+    }
+    if (vimeo) {
+      id = vimeo[1];
+      return { src: 'https://player.vimeo.com/video/' + id, watch: value };
+    }
+    return null;
   }
 
   function section(number, id, title, body) {
@@ -86,6 +105,18 @@ const ProjectDetail = (function () {
         '</div>';
     }).join('');
     const images = (project.images || []).filter(Boolean);
+    const video = videoEmbed(safeExternal(project.video));
+
+    const videoBlock = video
+      ? '<figure class="doc-video">' +
+        '<div class="doc-video-frame">' +
+        '<iframe src="' + esc(video.src) + '" title="' + esc(project.title + ' — demo video') + '"' +
+        ' loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"' +
+        ' referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+        '</div>' +
+        '<figcaption class="doc-video-caption">Demo video <a href="' + esc(video.watch) + '" target="_blank" rel="noopener">Open on the hosting site &nearr;</a></figcaption>' +
+        '</figure>'
+      : '';
 
     const media = images.length
       ? '<div class="doc-media-grid">' + images.map(function (src, index) {
@@ -119,7 +150,7 @@ const ProjectDetail = (function () {
       section('03', 'architecture', 'Engineering & architecture', architecture),
       section('04', 'development', 'Development', milestones ? '<div class="doc-log">' + milestones + '</div>' : ''),
       section('05', 'testing', 'Experiments & testing', project.results ? '<p>' + esc(project.results) + '</p>' : ''),
-      section('06', 'media', 'Media', media),
+      section('06', 'media', 'Media', videoBlock + media),
       section('07', 'log', 'Development log', buildLog ? '<div class="doc-log">' + buildLog + '</div>' : ''),
       section('08', 'status', 'Current status', statusBody)
     ].join('');
@@ -177,6 +208,7 @@ const ProjectDetail = (function () {
     const actions = [
       safeExternal(project.repo) ? '<a href="' + safeExternal(project.repo) + '" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Repository &nearr;</a>' : '',
       safeExternal(project.video) ? '<a href="' + safeExternal(project.video) + '" target="_blank" rel="noopener" class="btn btn-sm btn-secondary">Demo video &nearr;</a>' : '',
+      video ? '<a href="#media" class="btn btn-sm btn-secondary">Watch here &darr;</a>' : '',
       '<button type="button" class="btn btn-sm btn-secondary" onclick="window.print(); return false;">Print one-pager</button>',
       '<a href="projects.html" class="btn btn-sm btn-secondary">All projects</a>'
     ].join('');

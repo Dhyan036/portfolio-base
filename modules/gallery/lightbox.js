@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — IMAGE LIGHTBOX
+ * DHYANESH PORTFOLIO — IMAGE LIGHTBOX
  * Works for the gallery map's polaroid links and the project media grid.
  * Keeps the underlying link (project page) available inside the overlay.
  */

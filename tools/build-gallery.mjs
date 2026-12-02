@@ -22,7 +22,10 @@ import { fileURLToPath } from 'node:url';
 import { FRAME, frameOf, LAYOUT_VERSION, layoutGallery, verifyLayout } from './gallery-layout.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PROJECTS_DIR = path.join(ROOT, 'images', 'projects');
+// Project media lives in assets/projects/<slug>/ so the images are tracked with
+// the repository; images/projects/ is still read for older photo sets.
+const PROJECTS_DIR = path.join(ROOT, 'assets', 'projects');
+const PROJECTS_DIRS = [PROJECTS_DIR, path.join(ROOT, 'images', 'projects')];
 const DATA_DIR = path.join(ROOT, 'data');
 const PROJECTS_JSON = path.join(DATA_DIR, 'projects.json');
 const OUTPUT = path.join(DATA_DIR, 'gallery.json');
@@ -241,6 +244,19 @@ async function listFolders(dir) {
   } catch {
     return [];
   }
+}
+
+// The first root that actually holds the slug's folder wins.
+async function projectFolder(slug) {
+  for (const base of PROJECTS_DIRS) {
+    const dir = path.join(base, slug);
+    try {
+      if ((await fsp.stat(dir)).isDirectory()) return dir;
+    } catch {
+      // not in this root
+    }
+  }
+  return path.join(PROJECTS_DIRS[0], slug);
 }
 
 const YOUTUBE_ID = /(?:youtu\.be\/|youtube\.com\/(?:watch\?[^#\s]*?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/;
@@ -519,7 +535,15 @@ async function collectProjects(meta, cfg) {
     if (project && typeof project.slug === 'string') metaBySlug.set(project.slug, project);
   }
 
-  const folders = await listFolders(PROJECTS_DIR);
+  const folders = [];
+  const folderSeen = new Set();
+  for (const base of PROJECTS_DIRS) {
+    for (const name of await listFolders(base)) {
+      if (folderSeen.has(name)) continue;
+      folderSeen.add(name);
+      folders.push(name);
+    }
+  }
   const slugs = [];
   const seen = new Set();
 
@@ -540,7 +564,7 @@ async function collectProjects(meta, cfg) {
   let captioned = 0;
 
   for (const slug of slugs) {
-    const folder = path.join(PROJECTS_DIR, slug);
+    const folder = await projectFolder(slug);
     const sidecar = await readJson(path.join(folder, 'project.json'));
     const captions = (sidecar && sidecar.captions) || {};
 
@@ -560,8 +584,6 @@ async function collectProjects(meta, cfg) {
       href: site.href || '',
     };
 
-    const files = await listImages(folder);
-
     // An explicit `images` list in data/projects.json sets the running order,
     // because the project page uses the same list; files dropped into the
     // folder later are appended in filename order.
@@ -573,9 +595,16 @@ async function collectProjects(meta, cfg) {
       if (fs.existsSync(path.join(ROOT, normalized))) explicit.push(normalized);
     }
 
+    const diskImages = [];
+    for (const base of PROJECTS_DIRS) {
+      for (const name of await listImages(path.join(base, slug))) {
+        const rel = path.relative(ROOT, path.join(base, slug, name)).split(path.sep).join('/');
+        if (!diskImages.includes(rel)) diskImages.push(rel);
+      }
+    }
+
     const sources = explicit.concat(
-      files
-        .map((name) => `images/projects/${slug}/${name}`)
+      diskImages
         .filter((src) => !explicit.includes(src))
         .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
     );

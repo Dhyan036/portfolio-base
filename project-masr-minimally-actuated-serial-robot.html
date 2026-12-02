@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+    <meta name="generator" content="tools/build-pages.mjs">
+  <title>MASR — Minimally Actuated Serial Robot — Dhyanesh</title>
+  <meta name="description" content="A serial robot built on the minimally actuated idea: the arm is a chain of hinged links where a joint is either locked or released, so one actuator reconfigures the whole chain instead of every axis carrying its own motor. MASR 369 is the CAD assembly working out that trade — link chain, clamp…">
+  <link rel="canonical" href="https://dhyan036likdin.github.io/portfolio-base/project-masr-minimally-actuated-serial-robot.html">
+
+  <meta property="og:title" content="MASR — Minimally Actuated Serial Robot">
+  <meta property="og:description" content="A serial robot built on the minimally actuated idea: the arm is a chain of hinged links where a joint is either locked or released, so one actuator reconfigures the whole chain instead of every axis carrying its own motor. MASR 369 is the CAD assembly working out that trade — link chain, clamp…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dhyan036likdin.github.io/portfolio-base/project-masr-minimally-actuated-serial-robot.html">
+  <meta property="og:image" content="https://dhyan036likdin.github.io/portfolio-base/assets/projects/masr-minimally-actuated-serial-robot/masr-render.webp">
+  <meta property="og:image:alt" content="MASR">
+  <meta property="og:site_name" content="Dhyanesh">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-08-01">
+  <meta property="article:author" content="Dhyanesh">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MASR — Minimally Actuated Serial Robot">
+  <meta name="twitter:description" content="A serial robot built on the minimally actuated idea: the arm is a chain of hinged links where a joint is either locked or released, so one actuator reconfigures the whole chain instead of every axis carrying its own motor. MASR 369 is the CAD assembly working out that trade — link chain, clamp…">
+  <meta name="twitter:image" content="https://dhyan036likdin.github.io/portfolio-base/assets/projects/masr-minimally-actuated-serial-robot/masr-render.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"MASR — Minimally Actuated Serial Robot","description":"A serial robot built on the minimally actuated idea: the arm is a chain of hinged links where a joint is either locked or released, so one actuator reconfigures the whole chain instead of every axis carrying its own motor. MASR 369 is the CAD assembly working out that trade — link chain, clamp…","image":"https://dhyan036likdin.github.io/portfolio-base/assets/projects/masr-minimally-actuated-serial-robot/masr-render.webp","url":"https://dhyan036likdin.github.io/portfolio-base/project-masr-minimally-actuated-serial-robot.html","keywords":"Robotics, Minimally Actuated, Serial Robot, CAD","author":{"@type":"Person","name":"Dhyanesh","url":"https://dhyan036likdin.github.io/portfolio-base"},"isPartOf":{"@type":"CollectionPage","name":"Engineering project archive","url":"https://dhyan036likdin.github.io/portfolio-base/projects.html"},"datePublished":"2026-08-01","dateModified":"2026-11-01"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-15">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+  <!-- Global typography system -->
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+</head>
+<body class="doc-page platform-page" data-page="project" data-slug="masr-minimally-actuated-serial-robot">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <article id="project-detail-container" aria-label="Project technical documentation">
+        <div style="padding: 48px 0; text-align: center;">
+          <p class="mono text-muted">LOADING PROJECT DOCUMENTATION&hellip;</p>
+        </div>
+      </article>
+    </div>
+      <noscript>
+      <div class="container">
+        <p class="mono text-muted">PROJECT DOCUMENTATION // MASR-MINIMALLY-ACTUATED-SERIAL-ROBOT</p>
+        <h1>MASR — Minimally Actuated Serial Robot</h1>
+        <p class="mono-spec">MINIMALLY ACTUATED // SERIAL CHAIN // CAD ASSEMBLY</p>
+        <p>A serial robot built on the minimally actuated idea: the arm is a chain of hinged links where a joint is either locked or released, so one actuator reconfigures the whole chain instead of every axis carrying its own motor. MASR 369 is the CAD assembly working out that trade — link chain, clamp blocks, base and end plates.</p>
+        <p><a href="projects.html">Browse the project archive &rarr;</a></p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-11-25b"></script>
+  <script src="data/data-store.js?v=2026-11-15"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-15"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+  <script src="modules/projects/project-detail-renderer.js?v=2026-11-15"></script>
+  <script src="modules/gallery/lightbox.js?v=2026-11-15"></script>
+  <script src="modules/projects/project-manager.js?v=2026-11-15"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>

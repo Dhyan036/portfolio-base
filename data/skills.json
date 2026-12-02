@@ -1,4 +1,60 @@
 {
   "schemaVersion": 1,
-  "categories": []
+  "categories": [
+    {
+      "id": "programming",
+      "title": "Programming",
+      "items": [
+        { "name": "Python", "projects": ["m9x6-hexapod", "autonomous-mobile-robot", "smart-inspection-robot"] },
+        { "name": "C", "projects": ["m9x6-hexapod", "smart-inspection-robot"] },
+        { "name": "C++", "projects": ["m9x6-hexapod", "autonomous-mobile-robot"] }
+      ]
+    },
+    {
+      "id": "robotics-middleware",
+      "title": "Robotics & middleware",
+      "items": [
+        { "name": "ROS 2", "projects": ["m9x6-hexapod", "autonomous-mobile-robot"] },
+        { "name": "Robot kinematics", "projects": ["m9x6-hexapod", "masr-minimally-actuated-serial-robot"] },
+        { "name": "Motion planning", "projects": ["autonomous-mobile-robot"] },
+        { "name": "SLAM & Nav2", "projects": ["autonomous-mobile-robot"] },
+        { "name": "Robot control", "projects": ["m9x6-hexapod", "smart-inspection-robot"] }
+      ]
+    },
+    {
+      "id": "cad-mechanical",
+      "title": "CAD & mechanical design",
+      "items": [
+        { "name": "Fusion 360", "projects": ["masr-minimally-actuated-serial-robot"] },
+        { "name": "SolidWorks", "projects": ["masr-minimally-actuated-serial-robot", "m9x6-hexapod"] },
+        { "name": "Creo", "projects": [] },
+        { "name": "FreeCAD", "projects": [] },
+        { "name": "AutoCAD", "projects": [] }
+      ]
+    },
+    {
+      "id": "electronics-embedded",
+      "title": "Electronics & embedded systems",
+      "items": [
+        { "name": "Microcontrollers", "projects": ["m9x6-hexapod", "smart-inspection-robot"] },
+        { "name": "Sensor integration", "projects": ["autonomous-mobile-robot", "smart-inspection-robot"] },
+        { "name": "I2C / UART / CAN", "projects": ["m9x6-hexapod", "smart-inspection-robot"] },
+        { "name": "PCB design (EasyEDA)", "projects": ["m9x6-hexapod", "mars-mobile-array-robotics-swarm"] },
+        { "name": "PLCs & panel wiring", "projects": [] }
+      ]
+    },
+    {
+      "id": "simulation-tools",
+      "title": "Simulation, tools & systems",
+      "items": [
+        { "name": "Gazebo", "projects": ["m9x6-hexapod", "autonomous-mobile-robot"] },
+        { "name": "RViz & URDF", "projects": ["m9x6-hexapod", "autonomous-mobile-robot"] },
+        { "name": "Isaac Lab", "projects": [] },
+        { "name": "Linux (Ubuntu)", "projects": ["autonomous-mobile-robot", "smart-inspection-robot"] },
+        { "name": "Git", "projects": ["autonomous-mobile-robot"] },
+        { "name": "Visual Studio Code", "projects": [] },
+        { "name": "Adobe Photoshop", "projects": [] }
+      ]
+    }
+  ]
 }

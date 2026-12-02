@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — APPLICATION BOOTSTRAPPER
+ * DHYANESH PORTFOLIO — APPLICATION BOOTSTRAPPER
  * Main entry point that initializes all modules in correct order.
  * This replaces the legacy include.js for new pages.
  *

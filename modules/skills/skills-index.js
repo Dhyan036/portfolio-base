@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — SKILLS INDEX
+ * DHYANESH PORTFOLIO — SKILLS INDEX
  * Renders the discipline matrix from data/skills.json and links each capability
  * only to projects that already list it. No proficiency scores, no invented links.
  */

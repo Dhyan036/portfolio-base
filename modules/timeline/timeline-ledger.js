@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — MILESTONE LEDGER
+ * DHYANESH PORTFOLIO — MILESTONE LEDGER
  * Merges dated project milestones from projects.json with education and
  * undated recognition from data/timeline.json. Undated facts stay undated.
  */

@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — DATA STORE
+ * DHYANESH PORTFOLIO — DATA STORE
  * Centralized data access layer with caching.
  * All modules access data through this layer, never directly.
  */

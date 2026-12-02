@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** 
- * YOUR NAME PORTFOLIO — SITE HEALTH CHECK
+ * DHYANESH PORTFOLIO — SITE HEALTH CHECK
  * Replaces 17 one-off debug scripts with a single npm check.
  * Checks: broken internal links, missing assets, missing alt text, oversized images.
  * Usage: npm run check
@@ -384,7 +384,7 @@ function checkShareCard() {
 
 function main() {
   console.log('='.repeat(60));
-  console.log('YOUR NAME PORTFOLIO — SITE HEALTH CHECK');
+  console.log('DHYANESH PORTFOLIO — SITE HEALTH CHECK');
   console.log('='.repeat(60));
 
   const allIssues = [];

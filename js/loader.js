@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — MODULE LOADER
+ * DHYANESH PORTFOLIO — MODULE LOADER
  * Dynamically loads all modules in dependency order.
  * Include this single script in new pages for full functionality.
  *

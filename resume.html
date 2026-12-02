@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="canonical" href="https://dhyan036likdin.github.io/portfolio-base/resume.html">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+  <title>Résumé — Dhyanesh Mukundhan</title>
+  <meta name="description" content="Résumé of Dhyanesh Mukundhan — robotics and automation engineer working on AMRs, legged robots and embedded systems.">
+
+  <meta property="og:title" content="Résumé — Dhyanesh Mukundhan">
+  <meta property="og:description" content="Robotics and automation engineer: AMRs, legged robots, ROS 2 and embedded systems.">
+  <meta property="og:image" content="https://dhyan036likdin.github.io/portfolio-base/images/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-08">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+  <link rel="stylesheet" href="styles/resume.css?v=2026-12-03">
+</head>
+<body class="resume-page platform-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+
+      <header class="platform-head resume-head">
+        <div class="platform-kicker">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Résumé</span>
+          <span aria-hidden="true">//</span>
+          <span>Coimbatore, India</span>
+        </div>
+        <h1>Dhyanesh Mukundhan</h1>
+        <p>
+          Robotics and automation engineer. Hands-on with mechatronics, AMR development, ROS 2 and
+          embedded electronics &mdash; from CAD and PCBs to firmware and field testing.
+        </p>
+        <p class="resume-actions">
+          <button class="resume-print" type="button" onclick="window.print()">Print / save as PDF</button>
+          <a class="resume-archive-link" href="projects.html">Project archive <span aria-hidden="true">&nearr;</span></a>
+        </p>
+      </header>
+
+      <article class="resume-sheet" aria-label="Résumé">
+
+        <section class="resume-contact" aria-label="Contact">
+          <ul>
+            <li><span>Email</span><a href="mailto:dhyaneshmukundhan@gmail.com">dhyaneshmukundhan@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+919629697979">+91 96296 97979</a></li>
+            <li><span>Location</span>Coimbatore, Tamil Nadu, India</li>
+            <li><span>Website</span><a href="https://surl.li/wihrus" target="_blank" rel="noopener">surl.li/wihrus</a></li>
+            <li><span>GitHub</span><a href="https://github.com/Dhyan036" target="_blank" rel="noopener">github.com/Dhyan036</a></li>
+          </ul>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-profile">
+          <h2 id="resume-profile">Profile</h2>
+          <p>
+            Motivated intern with hands-on experience in mechatronics, specializing in automation and
+            Autonomous Mobile Robot (AMR) development. Proficient in Python, C++, and ROS 2, with
+            strong knowledge of SLAM, Nav2, and sensor integration. Successfully designed and deployed
+            an AMR for material handling, showcasing skills in real-time mapping and autonomous
+            navigation. Adept at assembling and testing automation systems with pneumatics, PLCs, and
+            machining tools. Eager to contribute to innovative AMR solutions and grow within the field
+            of industrial robotics and smart factory automation.
+          </p>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-projects">
+          <h2 id="resume-projects">Projects</h2>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>M9X6 &mdash; Autonomous Hexapod Robot for Landmine Detection</h3>
+              <span class="resume-when">05/2026 &mdash; 07/2026</span>
+            </div>
+            <ul class="resume-points">
+              <li>Designed and developed a fully 3D-printed, 18-DOF hexapod robot for autonomous terrain exploration and landmine detection.</li>
+              <li>Developed custom PCBs for distributed actuator control, sensor interfacing, and embedded system integration.</li>
+              <li>Worked on inverse kinematics, joint coordination, and multi-legged gait generation for locomotion.</li>
+              <li>Implemented ROS 2-based robot modeling and simulation using URDF, RViz, and Gazebo.</li>
+              <li>Integrated Raspberry Pi and Raspberry Pi Pico for high-level processing and low-level actuator control.</li>
+              <li>Developed a distributed leg-based sensing architecture for landmine detection and potential hazard localization.</li>
+              <li>Integrated servo position-feedback systems for closed-loop actuator control.</li>
+            </ul>
+            <p class="resume-note">3rd place, Hive Summer Buildathon 2026. <a href="project-m9x6-hexapod.html">Project page <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>Autonomous Mobile Robot for Material Handling Purpose</h3>
+              <span class="resume-when">08/2024 &mdash; 05/2025</span>
+            </div>
+            <ul class="resume-points">
+              <li>Developed a ROS 2-based autonomous mobile robot for indoor material-handling applications.</li>
+              <li>Implemented SLAM-based mapping and Nav2 for autonomous localization, path planning, and navigation.</li>
+              <li>Integrated LiDAR, IMU, wheel encoders, and QR/Data Matrix scanners for localization and navigation.</li>
+              <li>Developed motor control and motion control interfaces using Raspberry Pi.</li>
+              <li>Built and tested the robot model in Gazebo and RViz, followed by real-world prototyping and validation.</li>
+              <li>Worked on sensor integration, navigation tuning, motion control, and system-level debugging.</li>
+            </ul>
+            <p class="resume-note">Published in IJRASET, May 2025. <a href="project-autonomous-mobile-robot.html">Project page <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>MARS, Mobile Array Robotics Swarm</h3>
+              <span class="resume-when">09/2026 &mdash; Present</span>
+            </div>
+            <ul class="resume-points">
+              <li>Developed a modular robotic swarm architecture.</li>
+              <li>Explored decentralized coordination and swarm algorithms.</li>
+              <li>Integrated electronics, embedded firmware and mechanical design.</li>
+            </ul>
+            <p class="resume-note"><a href="project-mars-mobile-array-robotics-swarm.html">Project page <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>MASR, Minimally Actuated Serial Robot</h3>
+              <span class="resume-when">08/2026 &mdash; 11/2026</span>
+            </div>
+            <ul class="resume-points">
+              <li>Designed a minimally actuated serial robotic system.</li>
+              <li>Explored optimized actuation and mechanical linkages.</li>
+              <li>Developed mechanical architecture and integrated actuation systems.</li>
+            </ul>
+            <p class="resume-note">Semi-finalist, AAKRUTI Innovation Competition 2026. <a href="project-masr-minimally-actuated-serial-robot.html">Project page <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>Smart Inspection Robot</h3>
+              <span class="resume-when">08/2024 &mdash; 12/2024</span>
+            </div>
+            <ul class="resume-points">
+              <li>Developed a robotic inspection system for automated industrial component quality assessment.</li>
+              <li>Integrated a camera-equipped robotic arm for multi-angle image acquisition.</li>
+              <li>Implemented YOLOv8-based defect detection and automated inspection classification.</li>
+              <li>Integrated servo control, serial communication, and LCD-based real-time result display.</li>
+            </ul>
+            <p class="resume-note"><a href="project-smart-inspection-robot.html">Project page <span aria-hidden="true">&rarr;</span></a></p>
+          </div>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-experience">
+          <h2 id="resume-experience">Previous experience</h2>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>Intern Trainee, GOAT Robotics</h3>
+              <span class="resume-when">08/2024 &mdash; 05/2025 &middot; Coimbatore</span>
+            </div>
+            <ul class="resume-points">
+              <li>Integrated IMU sensors, wheel encoders, industrial cameras, and Data Matrix scanners for autonomous robot localization and navigation.</li>
+              <li>Worked on QR/Data Matrix-based navigation systems for autonomous mobile robots (AMRs).</li>
+              <li>Contributed to hub motor integration and motion control for autonomous mobile robot platforms.</li>
+              <li>Assisted in sensor interfacing, hardware integration, and communication between navigation and control systems.</li>
+              <li>Conducted prototyping, system testing, troubleshooting, and validation of autonomous robot behaviour.</li>
+            </ul>
+          </div>
+
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>Intern Trainee, Robotica FA Solutions</h3>
+              <span class="resume-when">05/2024 &mdash; 06/2024 &middot; Coimbatore</span>
+            </div>
+            <ul class="resume-points">
+              <li>Assisted in assembling industrial automation systems using sensors, actuators, and PLCs.</li>
+              <li>Performed electrical wiring, control panel assembly, and hardware integration.</li>
+              <li>Supported mechanical fabrication, component mounting, and automation system installation.</li>
+              <li>Gained hands-on exposure to industrial control systems, instrumentation, and factory automation workflows.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-publication">
+          <h2 id="resume-publication">Publication</h2>
+          <div class="resume-item">
+            <h3>Design and Development of Autonomous Mobile Robot for Material Handling Application</h3>
+            <p class="resume-meta">IJRASET &mdash; International Journal for Research in Applied Science &amp; Engineering Technology &middot; Published May 2025 &middot; Co-author &middot; Credential ID IJRASET71204</p>
+          </div>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-awards">
+          <h2 id="resume-awards">Awards</h2>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>3rd Place &mdash; Hive Summer Buildathon</h3>
+              <span class="resume-when">2026</span>
+            </div>
+            <p>
+              Secured 3rd place in Hive Summer Build for technical innovation and project development
+              for M9X6 &mdash; Autonomous Hexapod Robot for Landmine Detection.
+            </p>
+          </div>
+          <div class="resume-item">
+            <h3>Competitions &amp; recognitions</h3>
+            <p>Semi-finalist, AAKRUTI Innovation Competition 2026 &mdash; MASR, Minimally Actuated Serial Robot.</p>
+          </div>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-skills">
+          <h2 id="resume-skills">Skills</h2>
+          <dl class="resume-skills">
+            <div><dt>Programming</dt><dd>Python, C, C++</dd></div>
+            <div><dt>Robotics &amp; middleware</dt><dd>ROS 2, robot kinematics, motion planning, robot control</dd></div>
+            <div><dt>Operating systems</dt><dd>Linux (Ubuntu)</dd></div>
+            <div><dt>Simulation &amp; development</dt><dd>Isaac Lab, Gazebo, RViz</dd></div>
+            <div><dt>CAD &amp; mechanical design</dt><dd>Fusion 360, SolidWorks, Creo, FreeCAD, AutoCAD</dd></div>
+            <div><dt>Electronics &amp; embedded</dt><dd>Microcontrollers, sensor integration, I2C, UART, CAN</dd></div>
+            <div><dt>PCB design</dt><dd>EasyEDA</dd></div>
+            <div><dt>Tools</dt><dd>Git, Visual Studio Code, Adobe Photoshop</dd></div>
+          </dl>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-education">
+          <h2 id="resume-education">Education</h2>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>PSG College of Technology &mdash; BE Robotics and Automation</h3>
+              <span class="resume-when">2025 &mdash; 2028</span>
+            </div>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>PSG Polytechnic College &mdash; Diploma in Mechatronics</h3>
+              <span class="resume-when">2022 &mdash; 2025</span>
+            </div>
+            <p>
+              Coursework on automation, robotics, and PLC systems. Gained experience in mechanical
+              design and robotic programming. Engaged in projects on AMR development and ROS 2.
+            </p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <h3>Adwaith Thought Academy &mdash; SSLC</h3>
+              <span class="resume-when">2021 &mdash; 2022</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="resume-sec" aria-labelledby="resume-languages">
+          <h2 id="resume-languages">Languages</h2>
+          <p class="resume-languages">English &middot; Tamil &middot; Hindi &middot; Malayalam</p>
+        </section>
+
+      </article>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-12-04"></script>
+  <script src="data/data-store.js"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-08"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

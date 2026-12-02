@@ -36,7 +36,7 @@ const args = new Set(process.argv.slice(2));
 const checkOnly = args.has('--check');
 const baseArg = [...args].find((a) => a.startsWith('--base-url='));
 
-const FALLBACK_SITE_URL = 'https://YOUR-USERNAME.github.io/YOUR-REPO';
+const FALLBACK_SITE_URL = 'https://dhyan036likdin.github.io/portfolio-base';
 // ?v=2 keeps link previews off the cached copy of the old, undecodable card.
 const FALLBACK_IMAGE = 'images/og-image.jpg?v=3';
 const RASTER = /\.(jpe?g|png|webp|gif|avif)$/i;
@@ -161,13 +161,13 @@ function metaBlock(page) {
     `  <meta property="og:url" content="${esc(page.url)}">`,
     `  <meta property="og:image" content="${esc(page.image)}">`,
     `  <meta property="og:image:alt" content="${esc(page.imageAlt)}">`,
-    '  <meta property="og:site_name" content="Your Name">',
+    '  <meta property="og:site_name" content="Dhyanesh">',
     '  <meta property="og:locale" content="en_IN">',
   ];
 
   if (page.published) {
     lines.push(`  <meta property="article:published_time" content="${esc(page.published)}">`);
-    lines.push('  <meta property="article:author" content="Your Name">');
+    lines.push('  <meta property="article:author" content="Dhyanesh">');
   }
 
   lines.push('  <meta name="twitter:card" content="summary_large_image">');
@@ -202,7 +202,7 @@ function projectPage(project, projects) {
     image,
     url,
     keywords: (project.tags || []).join(', '),
-    author: { '@type': 'Person', name: 'Your Name', url: BASE },
+    author: { '@type': 'Person', name: 'Dhyanesh', url: BASE },
     isPartOf: { '@type': 'CollectionPage', name: 'Engineering project archive', url: BASE + '/projects.html' },
   };
   if (published) jsonLd.datePublished = published;
@@ -212,7 +212,7 @@ function projectPage(project, projects) {
     kind: 'project',
     slug,
     file,
-    title: `${oneLine(project.title)} — Your Name`,
+    title: `${oneLine(project.title)} — Dhyanesh`,
     ogTitle: oneLine(project.title),
     description,
     url,
@@ -254,8 +254,8 @@ function notePage(entry, project) {
     image,
     url,
     keywords: (entry.tags || []).join(', '),
-    author: { '@type': 'Person', name: oneLine(entry.author || 'Your Name'), url: BASE },
-    publisher: { '@type': 'Person', name: 'Your Name', url: BASE },
+    author: { '@type': 'Person', name: oneLine(entry.author || 'Dhyanesh'), url: BASE },
+    publisher: { '@type': 'Person', name: 'Dhyanesh', url: BASE },
     isPartOf: { '@type': 'Blog', name: 'Field Notes', url: BASE + '/journal.html' },
   };
   if (published) jsonLd.datePublished = published;

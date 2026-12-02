@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — HORIZONTAL ENGINEERING TIMELINE
+ * DHYANESH PORTFOLIO — HORIZONTAL ENGINEERING TIMELINE
  *
  * One shared time axis, read left to right. Project durations are stacked into
  * lanes above the axis so overlapping work stays legible; recorded milestones

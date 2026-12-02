@@ -12,7 +12,7 @@ const AppConfig = (function () {
   const APP = {
     name: 'Portfolio Base',
     version: '1.0.0',
-    author: 'Your Name',
+    author: 'Dhyanesh',
     description: 'Engineering Portfolio',
     baseUrl: window.location.origin + window.location.pathname.replace(/\/[^\/]+$/, '') || '.',
   };
@@ -21,28 +21,28 @@ const AppConfig = (function () {
   // `url` is the absolute address the site is published at: it feeds the
   // canonical and og:url tags, so update it after your first deploy.
   const SITE = {
-    title: 'Your Name — Engineering Portfolio',
-    defaultTitle: 'Your Name — Engineering Portfolio',
-    description: 'Portfolio of Your Name: projects, field notes and the process behind them.',
-    url: 'https://YOUR-USERNAME.github.io/YOUR-REPO',
+    title: 'Dhyanesh — Engineering Portfolio',
+    defaultTitle: 'Dhyanesh — Engineering Portfolio',
+    description: 'Portfolio of Dhyanesh: projects, field notes and the process behind them.',
+    url: 'https://dhyan036likdin.github.io/portfolio-base',
     ogImage: 'images/og-image.jpg',
     twitterCard: 'summary_large_image',
   };
 
   // Author information
   const AUTHOR = {
-    name: 'Your Name',
-    fullName: 'Your Full Name',
-    email: 'you@example.com',
-    github: 'https://github.com/YOUR-USERNAME',
-    githubHandle: '@YOUR-USERNAME',
-    linkedin: 'https://www.linkedin.com/in/YOUR-HANDLE',
+    name: 'Dhyanesh',
+    fullName: 'Dhyanesh Mukundhan',
+    email: 'dhyaneshmukundhan@gmail.com',
+    github: 'https://github.com/Dhyan036likdin',
+    githubHandle: '@Dhyan036likdin',
+    linkedin: 'https://www.linkedin.com/in/dhyanesh-mukundhan-101bb02a6',
     location: {
-      department: 'Department of Your Subject',
-      institution: 'Your University',
-      city: 'Your City',
-      state: 'Your State',
-      country: 'Your Country',
+      department: 'Department of Robotics and Automation',
+      institution: 'PSG College of Technology',
+      city: 'Coimbatore',
+      state: 'Tamil Nadu',
+      country: 'India',
     },
     tags: ['PROJECTS', 'ENGINEERING', 'DESIGN'],
   };
@@ -73,7 +73,7 @@ const AppConfig = (function () {
       { label: 'Contact', href: 'contact.html', priority: 8 },
     ],
     brand: {
-      label: 'YOUR NAME',
+      label: 'DHYANESH',
       href: 'index.html',
     },
   };
@@ -85,9 +85,10 @@ const AppConfig = (function () {
       // The header already carries the site navigation, so the footer does not
       // repeat it.
       connect: [
-        { label: 'you@example.com', href: 'mailto:you@example.com', external: true },
-        { label: 'GitHub // @YOUR-USERNAME', href: 'https://github.com/YOUR-USERNAME', external: true },
-        { label: 'LinkedIn Profile', href: 'https://www.linkedin.com/in/YOUR-HANDLE', external: true },
+        { label: 'dhyaneshmukundhan@gmail.com', href: 'mailto:dhyaneshmukundhan@gmail.com', external: true },
+        { label: 'GitHub // @Dhyan036likdin', href: 'https://github.com/Dhyan036likdin', external: true },
+        { label: 'LinkedIn Profile', href: 'https://www.linkedin.com/in/dhyanesh-mukundhan-101bb02a6', external: true },
+        { label: 'Résumé', href: 'resume.html' },
         { label: 'Send a Message', href: 'contact.html' },
       ],
     },

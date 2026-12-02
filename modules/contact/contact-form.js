@@ -24,7 +24,7 @@ const ContactForm = (function () {
     const author = typeof AppConfig !== 'undefined' && typeof AppConfig.getAuthor === 'function'
       ? AppConfig.getAuthor()
       : {};
-    const ownerEmail = author.email || 'you@example.com';
+    const ownerEmail = author.email || 'dhyaneshmukundhan@gmail.com';
 
     const endpoint = config.formEndpoint || form.getAttribute('action');
     const submitButton = document.getElementById('contact-submit');

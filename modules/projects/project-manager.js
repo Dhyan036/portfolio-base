@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — PROJECT MANAGER MODULE
+ * DHYANESH PORTFOLIO — PROJECT MANAGER MODULE
  * Renders project cards, grids, and detail views.
  * Uses DataStore for data and FilterManager for filtering.
  */
@@ -313,7 +313,7 @@ const ProjectManager = (function () {
       }
 
       // Update page title
-      document.title = `${project.title} — Your Name`;
+      document.title = `${project.title} — Dhyanesh`;
 
       // The documented address is ?slug=; point crawlers at the prerendered
       // page, which ships the same content as static metadata. A prerendered

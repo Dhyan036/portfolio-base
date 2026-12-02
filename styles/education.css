@@ -162,6 +162,27 @@
   color: var(--color-text-secondary);
 }
 
+.edu-degree-points {
+  max-width: 62ch;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.edu-degree-points li {
+  margin: 0 0 6px;
+}
+
+.edu-degree-points li:last-child {
+  margin-bottom: 0;
+}
+
+.edu-degree-points li::marker {
+  color: var(--color-text-muted);
+}
+
 /* --------------------------------------------------------------------------
    02 · COMPETITIVE ACHIEVEMENTS
    -------------------------------------------------------------------------- */

@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO - GALLERY MANAGER MODULE
+ * DHYANESH PORTFOLIO - GALLERY MANAGER MODULE
  * Renders the project-circle map that tools/build-gallery.mjs writes to
  * data/gallery.json.
  *

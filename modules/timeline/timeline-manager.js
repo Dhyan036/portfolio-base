@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — TIMELINE MANAGER MODULE
+ * DHYANESH PORTFOLIO — TIMELINE MANAGER MODULE
  * Horizontal Gantt chart with SVG rendering, hover cards, and filtering.
  */
 

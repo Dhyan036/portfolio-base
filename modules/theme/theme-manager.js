@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — THEME MANAGER MODULE
+ * DHYANESH PORTFOLIO — THEME MANAGER MODULE
  * Handles light/dark theme with localStorage persistence and system preference.
  */
 

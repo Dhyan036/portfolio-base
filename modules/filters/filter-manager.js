@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — FILTER MANAGER MODULE
+ * DHYANESH PORTFOLIO — FILTER MANAGER MODULE
  * Handles multi-criteria filtering for projects.
  * Decoupled from UI - just logic and events.
  */

@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — REVEAL MANAGER MODULE
+ * DHYANESH PORTFOLIO — REVEAL MANAGER MODULE
  * Handles scroll-triggered reveal animations with IntersectionObserver.
  */
 

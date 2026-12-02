@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+    <meta name="generator" content="tools/build-pages.mjs">
+  <title>Autonomous Mobile Robot — Material Handling Application — Dhyanesh</title>
+  <meta name="description" content="Designed and developed an Autonomous Mobile Robot (AMR) for industrial material handling and warehouse automation. The system integrates Raspberry Pi 4B, RPLIDAR A1M8, Arduino Nano, and ROS 2 Humble to perform real-time environment mapping, localization, autonomous navigation, and obstacle…">
+  <link rel="canonical" href="https://dhyan036likdin.github.io/portfolio-base/project-autonomous-mobile-robot.html">
+
+  <meta property="og:title" content="Autonomous Mobile Robot — Material Handling Application">
+  <meta property="og:description" content="Designed and developed an Autonomous Mobile Robot (AMR) for industrial material handling and warehouse automation. The system integrates Raspberry Pi 4B, RPLIDAR A1M8, Arduino Nano, and ROS 2 Humble to perform real-time environment mapping, localization, autonomous navigation, and obstacle…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dhyan036likdin.github.io/portfolio-base/project-autonomous-mobile-robot.html">
+  <meta property="og:image" content="https://dhyan036likdin.github.io/portfolio-base/assets/projects/autonomous-mobile-robot/amr-side.webp">
+  <meta property="og:image:alt" content="Autonomous Mobile Robot">
+  <meta property="og:site_name" content="Dhyanesh">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2024-08-01">
+  <meta property="article:author" content="Dhyanesh">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Autonomous Mobile Robot — Material Handling Application">
+  <meta name="twitter:description" content="Designed and developed an Autonomous Mobile Robot (AMR) for industrial material handling and warehouse automation. The system integrates Raspberry Pi 4B, RPLIDAR A1M8, Arduino Nano, and ROS 2 Humble to perform real-time environment mapping, localization, autonomous navigation, and obstacle…">
+  <meta name="twitter:image" content="https://dhyan036likdin.github.io/portfolio-base/assets/projects/autonomous-mobile-robot/amr-side.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Autonomous Mobile Robot — Material Handling Application","description":"Designed and developed an Autonomous Mobile Robot (AMR) for industrial material handling and warehouse automation. The system integrates Raspberry Pi 4B, RPLIDAR A1M8, Arduino Nano, and ROS 2 Humble to perform real-time environment mapping, localization, autonomous navigation, and obstacle…","image":"https://dhyan036likdin.github.io/portfolio-base/assets/projects/autonomous-mobile-robot/amr-side.webp","url":"https://dhyan036likdin.github.io/portfolio-base/project-autonomous-mobile-robot.html","keywords":"Robotics, Autonomous Navigation, ROS 2, SLAM, Industrial Automation, Material Handling","author":{"@type":"Person","name":"Dhyanesh","url":"https://dhyan036likdin.github.io/portfolio-base"},"isPartOf":{"@type":"CollectionPage","name":"Engineering project archive","url":"https://dhyan036likdin.github.io/portfolio-base/projects.html"},"datePublished":"2024-08-01","dateModified":"2025-05-01"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-15">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+  <!-- Global typography system -->
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+</head>
+<body class="doc-page platform-page" data-page="project" data-slug="autonomous-mobile-robot">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <article id="project-detail-container" aria-label="Project technical documentation">
+        <div style="padding: 48px 0; text-align: center;">
+          <p class="mono text-muted">LOADING PROJECT DOCUMENTATION&hellip;</p>
+        </div>
+      </article>
+    </div>
+      <noscript>
+      <div class="container">
+        <p class="mono text-muted">PROJECT DOCUMENTATION // AUTONOMOUS-MOBILE-ROBOT</p>
+        <h1>Autonomous Mobile Robot — Material Handling Application</h1>
+        <p class="mono-spec">ROS 2 HUMBLE // RPLIDAR A1M8 // SLAM // NAV2</p>
+        <p>Designed and developed an Autonomous Mobile Robot (AMR) for industrial material handling and warehouse automation. The system integrates Raspberry Pi 4B, RPLIDAR A1M8, Arduino Nano, and ROS 2 Humble to perform real-time environment mapping, localization, autonomous navigation, and obstacle avoidance. The project demonstrates a cost-effective approach to intelligent material transportation without relying on predefined tracks.</p>
+        <p><a href="projects.html">Browse the project archive &rarr;</a></p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-11-25b"></script>
+  <script src="data/data-store.js?v=2026-11-15"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-15"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+  <script src="modules/projects/project-detail-renderer.js?v=2026-11-15"></script>
+  <script src="modules/gallery/lightbox.js?v=2026-11-15"></script>
+  <script src="modules/projects/project-manager.js?v=2026-11-15"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>

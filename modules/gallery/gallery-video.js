@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — GALLERY VIDEO PLAYERS
+ * DHYANESH PORTFOLIO — GALLERY VIDEO PLAYERS
  *
  * tools/build-gallery.mjs writes one print per video link in a project's
  * videos.txt. This module fills those prints with a muted, looping YouTube

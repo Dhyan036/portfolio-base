@@ -26,7 +26,7 @@ function plate(config) {
   <line x1="980" y1="150" x2="980" y2="750" stroke="#D8DAD4" stroke-width="1"/>
   <g transform="translate(1060 180)">${config.diagram}</g>
   <text x="80" y="824" fill="#646B67" font-family="${mono}" font-size="14" letter-spacing="3">FIELD NOTE ${config.number} / ${config.date}</text>
-  <text x="1520" y="824" text-anchor="end" fill="#646B67" font-family="${mono}" font-size="14" letter-spacing="3">YOUR NAME / ENGINEERING ARCHIVE</text>
+  <text x="1520" y="824" text-anchor="end" fill="#646B67" font-family="${mono}" font-size="14" letter-spacing="3">DHYANESH / ENGINEERING ARCHIVE</text>
 </svg>
 `;
 }

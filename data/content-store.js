@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — CONTENT STORE
+ * DHYANESH PORTFOLIO — CONTENT STORE
  * Reads the structured content files that sit outside the UI modules:
  * journal entries, skills taxonomy, engineering timeline and homepage curation.
  * Small, cached, and independent of the project archive store.

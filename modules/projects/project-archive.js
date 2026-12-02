@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — PROJECT ARCHIVE HIERARCHY
+ * DHYANESH PORTFOLIO — PROJECT ARCHIVE HIERARCHY
  * Featured projects get large alternating editorial rows with technical
  * annotations. Everything else is a compact listing. Ranking comes from
  * featuredRank in projects.json; no engineering content is inferred.

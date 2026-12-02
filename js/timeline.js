@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — HORIZONTAL GANTT TIMELINE
+ * DHYANESH PORTFOLIO — HORIZONTAL GANTT TIMELINE
  * X-axis = Time (left → right)  |  Y-axis = Project rows  |  Colour = Status
  *
  * Bar colours by status:

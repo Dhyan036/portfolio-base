@@ -1,5 +1,11 @@
 {
   "schemaVersion": 1,
   "bench": { "status": "Active" },
-  "selected": []
+  "selected": [
+    { "slug": "m9x6-hexapod", "image": "assets/projects/m9x6-hexapod/m9x6-prototype.webp" },
+    { "slug": "autonomous-mobile-robot", "image": "assets/projects/autonomous-mobile-robot/amr-side.webp" },
+    { "slug": "smart-inspection-robot", "image": "assets/projects/smart-inspection-robot/sir-camera-view.webp" },
+    { "slug": "masr-minimally-actuated-serial-robot", "image": "assets/projects/masr-minimally-actuated-serial-robot/masr-render.webp" },
+    { "slug": "mars-mobile-array-robotics-swarm", "image": "assets/projects/mars-mobile-array-robotics-swarm/mars-render.webp" }
+  ]
 }

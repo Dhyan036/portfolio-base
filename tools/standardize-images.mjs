@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** 
- * YOUR NAME PORTFOLIO — STANDARDIZE PROJECT IMAGES
+ * DHYANESH PORTFOLIO — STANDARDIZE PROJECT IMAGES
  * Resizes all project 1.png images to consistent dimensions for uniform logos.
  * Usage: node tools/standardize-images.mjs
  */

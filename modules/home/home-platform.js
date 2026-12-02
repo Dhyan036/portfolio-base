@@ -1,5 +1,5 @@
 /**
- * YOUR NAME PORTFOLIO — HOMEPAGE PLATFORM SECTIONS
+ * DHYANESH PORTFOLIO — HOMEPAGE PLATFORM SECTIONS
  * Bench, selected work, journal teaser and skills index are rendered from
  * data files so the homepage stays curated without becoming hardcoded.
  */
@@ -97,7 +97,7 @@ const HomePlatform = (function () {
         '<span class="work-count">' + String(index + 1).padStart(2, '0') + ' / ' + String(picks.length).padStart(2, '0') + '</span>' +
         '</a>' +
         '<div class="work-copy">' +
-        '<div class="work-kicker">' + esc(project.category || 'Project') + ' · ' + fmt(project.start) + ' — ' + (project.end ? fmt(project.end) : 'Present') + '</div>' +
+        '<div class="work-kicker">' + esc(project.category || 'Project') + ' · ' + (project.start ? fmt(project.start) + ' — ' : '') + (project.end ? fmt(project.end) : 'Present') + '</div>' +
         '<h3><a href="project-' + esc(project.slug) + '.html">' + esc(project.title) + '</a></h3>' +
         '<p>' + esc(project.summary) + '</p>' +
         (specs.length ? '<dl class="work-specs">' + specs.map(function (key) {
