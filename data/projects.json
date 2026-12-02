@@ -14,8 +14,8 @@
       "Robotics",
       "Autonomous Systems",
       "Embedded Systems",
-      "AI",
-      "Sustainability"
+      "Landmine Detection",
+      "Inductive Sensing"
     ],
     "skills": [
       "ROS 2",
@@ -28,7 +28,7 @@
       "3D CAD",
       "PCB Design"
     ],
-    "summary": "M9X6 is an autonomous six-legged robotic platform designed for adaptive locomotion, distributed environmental sensing, and intelligent navigation. Developed with a focus on modularity, sustainability, and real-world applications, the platform aims to contribute to India's vision of a developed and sustainable nation by 2047.",
+    "summary": "M9X6 is an autonomous six-legged robotic platform being developed for landmine detection and hazardous-terrain inspection. Designed to operate in areas where sending humans directly could put lives at risk, the robot aims to navigate challenging and uneven terrain while using distributed inductive sensing units integrated into its six legs to identify potential buried metallic threats.",
     "monoSpec": "6 LEGS // 18 DOF // ROS 2 // DISTRIBUTED SENSING",
     "image": "assets/projects/m9x6-hexapod/m9x6-prototype.webp",
     "archiveImage": "assets/projects/m9x6-hexapod/m9x6-prototype.webp",
@@ -45,14 +45,14 @@
       "Software": "ROS 2",
       "Sensing": "Distributed leg-based inductive sensing"
     },
-    "problem": "Conventional mobile robots often struggle to navigate uneven terrain, inspect hazardous environments, and collect information from multiple contact points. M9X6 addresses these limitations through a six-legged architecture that provides adaptive locomotion, distributed sensing, and the ability to interact with complex environments. The project explores how affordable, modular robotic systems can support sustainable infrastructure, environmental monitoring, and hazardous-area inspection.",
+    "problem": "By combining multi-legged locomotion, proximity-based sensing, servo feedback and ROS 2-based autonomous navigation, M9X6 aims to support safer and more efficient minefield inspection, assisting military personnel and humanitarian demining operations.",
     "architecture": "M9X6 follows a distributed control architecture combining high-level autonomy with dedicated low-level actuator control. A Raspberry Pi acts as the onboard computing platform for ROS 2, navigation, decision-making, and sensor integration. A Raspberry Pi Pico RP2040 manages real-time servo control through two PCA9685 driver boards, while multiple ADS1115 ADC modules acquire actuator feedback. The architecture is designed to support modular expansion and future integration of additional sensors and intelligent robotic systems.",
     "mechanical": "The robot features a six-legged mechanical structure with three degrees of freedom per leg, providing 18 degrees of freedom for articulated movement. The mechanical components are designed using CAD and fabricated through 3D printing. The modular leg architecture allows individual components to be tested, replaced, and improved independently. The design focuses on balancing structural strength, weight, serviceability, and efficient material usage.",
     "electronicsFirmware": "The electronics architecture uses a Raspberry Pi Pico RP2040 as the dedicated real-time actuator controller. Two PCA9685 boards provide 32 servo-control channels for the 18 MG996R actuators. Five ADS1115 ADC modules acquire analog position-feedback signals from servo potentiometers through a TCA9548A I2C multiplexer. The firmware handles servo calibration, channel mapping, feedback acquisition, and actuator commands, while communicating with the Raspberry Pi for high-level control.",
     "control": "The control system combines inverse kinematics, coordinated gait generation, servo position control, and actuator feedback. Individual leg trajectories are generated to coordinate stance and swing phases for stable locomotion. Analog potentiometer feedback is used to monitor actual servo positions and improve commanded-versus-measured position tracking. The ROS 2 architecture provides a foundation for integrating autonomous navigation, sensor processing, and future intelligent locomotion strategies.",
     "results": "The project has progressed through mechanical leg development, servo integration, actuator feedback experimentation, and distributed electronics development. A modular control architecture has been established using the RP2040, PCA9685, ADS1115, and Raspberry Pi. The platform provides a foundation for validating coordinated six-legged locomotion, feedback-based actuation, and distributed sensing. The build placed third at the Hive Summer Buildathon (2026) for technical innovation and project development.",
     "currentFocus": "",
-    "futureWork": "Implement advanced autonomous navigation using ROS 2, improve terrain-adaptive gait planning, integrate inductive sensing across all six legs for environmental and landmine-related detection research, develop sensor fusion and intelligent decision-making, and explore applications in infrastructure inspection, disaster response, environmental monitoring, and hazardous-area exploration. Long-term development aims to contribute to sustainable and indigenous robotic technologies supporting India's 2047 vision.",
+    "futureWork": "Future development focuses on improving detection reliability, actuator performance and autonomous operation, with the broader objective of reducing human exposure to life-threatening environments.",
     "milestones": [],
     "buildLog": [],
     "repo": "",
