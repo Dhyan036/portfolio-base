@@ -58,7 +58,7 @@ const CREAM = '#F7F5EE';
 const GOLD = '#D9AE63';
 const MUTED = '#D5D9D3';
 
-const SITE = 'dhyan036likdin.github.io/portfolio-base';
+const SITE = 'dhyan036.github.io/portfolio-base';
 const RASTER = /\.(jpe?g|png|webp)$/i;
 
 /* Shared block geometry: measured top-down from the small gold rule. */

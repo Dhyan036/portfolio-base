@@ -36,7 +36,7 @@ const args = new Set(process.argv.slice(2));
 const checkOnly = args.has('--check');
 const baseArg = [...args].find((a) => a.startsWith('--base-url='));
 
-const FALLBACK_SITE_URL = 'https://dhyan036likdin.github.io/portfolio-base';
+const FALLBACK_SITE_URL = 'https://dhyan036.github.io/portfolio-base';
 // ?v=2 keeps link previews off the cached copy of the old, undecodable card.
 const FALLBACK_IMAGE = 'images/og-image.jpg?v=3';
 const RASTER = /\.(jpe?g|png|webp|gif|avif)$/i;

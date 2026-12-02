@@ -24,7 +24,7 @@ const AppConfig = (function () {
     title: 'Dhyanesh — Engineering Portfolio',
     defaultTitle: 'Dhyanesh — Engineering Portfolio',
     description: 'Portfolio of Dhyanesh: projects, field notes and the process behind them.',
-    url: 'https://dhyan036likdin.github.io/portfolio-base',
+    url: 'https://dhyan036.github.io/portfolio-base',
     ogImage: 'images/og-image.jpg',
     twitterCard: 'summary_large_image',
   };
