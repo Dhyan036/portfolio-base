@@ -19,7 +19,7 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-surface);
+  color: var(--color-bg);
   background: var(--color-text-main);
   border: 1px solid var(--color-text-main);
   padding: 11px 18px;
@@ -29,6 +29,18 @@
 
 .resume-print:hover {
   background: transparent;
+  color: var(--color-text-main);
+}
+
+a.resume-print,
+a.resume-print:visited {
+  display: inline-block;
+  color: var(--color-bg);
+  text-decoration: none;
+  border-bottom: 0;
+}
+
+a.resume-print:hover {
   color: var(--color-text-main);
 }
 
@@ -237,7 +249,8 @@
 
 @media print {
   @page {
-    margin: 14mm 14mm;
+    size: A4;
+    margin: 13mm 13mm;
   }
 
   body.resume-page {
@@ -265,10 +278,25 @@
     font-size: 9.5pt;
   }
 
-  .resume-sec,
   .resume-item,
   .resume-skills div {
     break-inside: avoid;
+  }
+
+  .resume-sec h2 {
+    break-after: avoid;
+  }
+
+  .resume-sec {
+    padding-top: 12px;
+  }
+
+  .resume-sec + .resume-sec {
+    margin-top: 12px;
+  }
+
+  .resume-item {
+    padding: 6px 0;
   }
 
   .resume-points li,
