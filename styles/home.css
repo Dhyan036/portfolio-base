@@ -436,8 +436,8 @@
   margin: 0;
 }
 
-.home .bench .b1 { grid-column: span 7; }
-.home .bench .b2 { grid-column: span 5; }
+.home .bench .b1 { grid-column: span 5; }
+.home .bench .b2 { grid-column: span 7; }
 .home .bench .b3 { grid-column: span 7; }
 .home .bench .b4 { grid-column: span 5; }
 
@@ -459,6 +459,13 @@
 
 .home .bench .b3 img {
   aspect-ratio: 1400 / 874;
+  object-fit: contain;
+}
+
+/* The second sketch page is wider than 4:3, so it keeps its own framing
+   instead of cropping the dimension callouts at either edge. */
+.home .bench .b2 img {
+  aspect-ratio: 1280 / 813;
   object-fit: contain;
 }
 
