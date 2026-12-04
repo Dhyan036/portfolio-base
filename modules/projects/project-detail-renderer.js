@@ -105,6 +105,7 @@ const ProjectDetail = (function () {
         '</div>';
     }).join('');
     const images = (project.images || []).filter(Boolean);
+    const documents = (project.documents || []).filter(function (doc) { return doc && doc.file; });
     const video = videoEmbed(safeExternal(project.video));
 
     const videoBlock = video
@@ -118,7 +119,17 @@ const ProjectDetail = (function () {
         '</figure>'
       : '';
 
-    const media = images.length
+    const documentTiles = documents.map(function (doc) {
+      return (
+        '<a class="doc-media-item is-document" href="' + ContentBlocks.safeUrl(doc.file) + '" target="_blank" rel="noopener">' +
+        '<span class="doc-media-kind">' + esc(doc.kind || 'PDF') + '</span>' +
+        '<span class="doc-media-title">' + esc(doc.label || 'Document') + '</span>' +
+        (doc.meta ? '<span class="doc-media-meta">' + esc(doc.meta) + '</span>' : '') +
+        '</a>'
+      );
+    }).join('');
+
+    const media = (images.length || documents.length)
       ? '<div class="doc-media-grid">' + images.map(function (src, index) {
           const set = ContentBlocks.srcset(src);
           return (
@@ -130,7 +141,7 @@ const ProjectDetail = (function () {
             ' alt="' + esc(project.title + ' — documentation photograph ' + (index + 1)) + '" loading="lazy" decoding="async">' +
             '</a>'
           );
-        }).join('') + '</div>'
+        }).join('') + documentTiles + '</div>'
       : '';
 
     const statusBody =
