@@ -15,7 +15,8 @@
       "Autonomous Systems",
       "Embedded Systems",
       "Landmine Detection",
-      "Inductive Sensing"
+      "Inductive Sensing",
+      "Servo Feedback"
     ],
     "skills": [
       "ROS 2",
@@ -29,7 +30,12 @@
       "PCB Design"
     ],
     "summary": "M9X6 is an autonomous six-legged robotic platform being developed for landmine detection and hazardous-terrain inspection. Designed to operate in areas where sending humans directly could put lives at risk, the robot aims to navigate challenging and uneven terrain while using distributed inductive sensing units integrated into its six legs to identify potential buried metallic threats.",
-    "monoSpec": "6 LEGS // 18 DOF // ROS 2 // DISTRIBUTED SENSING",
+    "monoSpec": "6 LEGS // 18 DOF // TAPPED SERVO FEEDBACK // DISTRIBUTED SENSING",
+  "highlight": {
+   "label": "Signature feature",
+   "title": "Tapped servo feedback",
+   "body": "The eighteen MG996R servos are not trusted to land where the PWM says they should. The potentiometer inside each servo is tapped and its wiper run to an ADS1115 input, so the Pico reads true shaft position for every joint. Five ADC modules behind a TCA9548A multiplexer cover all eighteen servos, which lets the firmware compare commanded against measured angle while the legs are still moving."
+  },
     "image": "assets/projects/m9x6-hexapod/m9x6-prototype.webp",
     "archiveImage": "assets/projects/m9x6-hexapod/m9x6-prototype.webp",
     "thumbImage": "assets/projects/m9x6-hexapod/m9x6-prototype.webp",
@@ -40,7 +46,7 @@
       "Main Controller": "Raspberry Pi",
       "Motor Controller": "Raspberry Pi Pico RP2040",
       "Servo Drivers": "2 × PCA9685",
-      "Feedback": "ADS1115 + Servo Potentiometer Feedback",
+      "Feedback": "Tapped servos — potentiometer wiper read by 5 × ADS1115",
       "Communication": "I2C",
       "Software": "ROS 2",
       "Sensing": "Distributed leg-based inductive sensing"
@@ -48,8 +54,8 @@
     "problem": "By combining multi-legged locomotion, proximity-based sensing, servo feedback and ROS 2-based autonomous navigation, M9X6 aims to support safer and more efficient minefield inspection, assisting military personnel and humanitarian demining operations.",
     "architecture": "M9X6 follows a distributed control architecture combining high-level autonomy with dedicated low-level actuator control. A Raspberry Pi acts as the onboard computing platform for ROS 2, navigation, decision-making, and sensor integration. A Raspberry Pi Pico RP2040 manages real-time servo control through two PCA9685 driver boards, while multiple ADS1115 ADC modules acquire actuator feedback. The architecture is designed to support modular expansion and future integration of additional sensors and intelligent robotic systems.",
     "mechanical": "The robot features a six-legged mechanical structure with three degrees of freedom per leg, providing 18 degrees of freedom for articulated movement. The mechanical components are designed using CAD and fabricated through 3D printing. The modular leg architecture allows individual components to be tested, replaced, and improved independently. The design focuses on balancing structural strength, weight, serviceability, and efficient material usage.",
-    "electronicsFirmware": "The electronics architecture uses a Raspberry Pi Pico RP2040 as the dedicated real-time actuator controller. Two PCA9685 boards provide 32 servo-control channels for the 18 MG996R actuators. Five ADS1115 ADC modules acquire analog position-feedback signals from servo potentiometers through a TCA9548A I2C multiplexer. The firmware handles servo calibration, channel mapping, feedback acquisition, and actuator commands, while communicating with the Raspberry Pi for high-level control.",
-    "control": "The control system combines inverse kinematics, coordinated gait generation, servo position control, and actuator feedback. Individual leg trajectories are generated to coordinate stance and swing phases for stable locomotion. Analog potentiometer feedback is used to monitor actual servo positions and improve commanded-versus-measured position tracking. The ROS 2 architecture provides a foundation for integrating autonomous navigation, sensor processing, and future intelligent locomotion strategies.",
+    "electronicsFirmware": "The electronics architecture uses a Raspberry Pi Pico RP2040 as the dedicated real-time actuator controller. Two PCA9685 boards provide 32 servo-control channels for the 18 MG996R actuators. The servo feedback is the part of the build that is not off the shelf: the potentiometer inside each MG996R is tapped and its wiper read by an ADS1115 input, so the controller measures where the shaft actually is instead of trusting the PWM value it sent. Five ADS1115 modules, reached through a TCA9548A I2C multiplexer, cover all eighteen servos. The firmware handles servo calibration, channel mapping, feedback acquisition, and actuator commands, while communicating with the Raspberry Pi for high-level control.",
+    "control": "The control system combines inverse kinematics, coordinated gait generation, servo position control, and actuator feedback. Individual leg trajectories are generated to coordinate stance and swing phases for stable locomotion. Feedback from the tapped servos is compared against the commanded PWM value, so each joint's tracking error is measured rather than assumed. The ROS 2 architecture provides a foundation for integrating autonomous navigation, sensor processing, and future intelligent locomotion strategies.",
     "results": "The project has progressed through mechanical leg development, servo integration, actuator feedback experimentation, and distributed electronics development. A modular control architecture has been established using the RP2040, PCA9685, ADS1115, and Raspberry Pi. The platform provides a foundation for validating coordinated six-legged locomotion, feedback-based actuation, and distributed sensing. The build placed third at the Hive Summer Buildathon (2026) for technical innovation and project development.",
     "currentFocus": "Landmine detection: distributed inductive sensing through the six legs, with autonomous navigation still in development.",
     "futureWork": "Future development focuses on improving detection reliability, actuator performance and autonomous operation, with the broader objective of reducing human exposure to life-threatening environments.",

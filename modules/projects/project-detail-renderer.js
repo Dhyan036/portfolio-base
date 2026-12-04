@@ -189,6 +189,16 @@ const ProjectDetail = (function () {
         }).join('') + '</ul></div>'
       : '';
 
+    // One feature the build is known for, lifted out of the sections and set
+    // under the header. Projects without it simply do not render the block.
+    const highlight = project.highlight && project.highlight.title
+      ? '<aside class="doc-highlight">' +
+        '<div class="doc-highlight-label">' + esc(project.highlight.label || 'Highlight') + '</div>' +
+        '<h2 class="doc-highlight-title">' + esc(project.highlight.title) + '</h2>' +
+        (project.highlight.body ? '<p>' + esc(project.highlight.body) + '</p>' : '') +
+        '</aside>'
+      : '';
+
     const related = projects.filter(function (candidate) {
       if (candidate.slug === project.slug) return false;
       if (candidate.category === project.category) return true;
@@ -236,7 +246,7 @@ const ProjectDetail = (function () {
       '<span class="doc-tags">' + (project.tags || []).map(function (tag) { return '<span class="tag">' + esc(tag) + '</span>'; }).join('') + '</span>' +
       '</div>' +
       '<div class="doc-actions">' + actions + '</div>' +
-      '</header>' +
+      '</header>' + highlight +
       '<figure class="doc-cover"><img src="' + ContentBlocks.safeUrl(project.archiveImage || project.image) + '" alt="' + esc(project.title + ' — overview') + '" fetchpriority="high"></figure>' +
       '<div class="doc-layout">' +
       '<div class="doc-main">' + sections + '</div>' +

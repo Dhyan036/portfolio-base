@@ -533,6 +533,13 @@ a.tag:hover,
 .doc-status dd { margin: 0; font-size: 0.9rem; line-height: 1.6; color: var(--color-text-main); }
 .doc-note { margin: 0; padding-top: 14px; border-top: 1px solid var(--color-border); font-family: var(--font-mono); font-size: 9px; line-height: 1.8; letter-spacing: 0.02em; color: var(--color-text-muted); }
 
+/* A single named feature lifted out of the sections and set under the header,
+   so the one thing the build is known for reads before the body copy. */
+.doc-highlight { margin: 0 0 28px; padding: 20px 22px; border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent); border-left-width: 3px; background-color: var(--color-accent-soft); }
+.doc-highlight-label { margin-bottom: 8px; font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent); }
+.doc-highlight-title { margin: 0 0 8px; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.15; letter-spacing: -0.01em; }
+.doc-highlight p { margin: 0; max-width: 72ch; font-size: 0.9375rem; line-height: 1.75; color: var(--color-text-main); }
+
 .doc-side { position: sticky; top: calc(var(--header-height) + 18px); align-self: start; }
 .spec-box { padding: 18px 0; border-top: 1px solid var(--color-border); }
 .spec-box:first-child { padding-top: 0; border-top: 0; }
