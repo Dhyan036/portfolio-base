@@ -124,6 +124,13 @@
   margin-right: 10px;
 }
 
+/* Each line names one build; the name reads at full strength, the detail
+   after it stays in the muted mono of the status line. */
+.home .hero-status b {
+  color: var(--color-text-main);
+  font-weight: 600;
+}
+
 /* Portrait — a mounted print with drafting ticks, not a profile card */
 .home .hero-fig {
   width: 100%;
