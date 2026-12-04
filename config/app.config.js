@@ -69,7 +69,8 @@ const AppConfig = (function () {
       { label: 'Gallery', href: 'gallery.html', priority: 4 },
       { label: 'Skills', href: 'skills.html', priority: 5 },
       { label: 'Education', href: 'education.html', priority: 6 },
-      { label: 'Contact', href: 'contact.html', priority: 7 },
+      { label: 'Internships', href: 'index.html#internships', priority: 7 },
+      { label: 'Contact', href: 'contact.html', priority: 8 },
     ],
     brand: {
       label: 'DHYANESH',
