@@ -34,8 +34,8 @@ const AppConfig = (function () {
     name: 'Dhyanesh Mukundhan',
     fullName: 'Dhyanesh Mukundhan',
     email: 'dhyaneshmukundhan@gmail.com',
-    github: 'https://github.com/Dhyan036likdin',
-    githubHandle: '@Dhyan036likdin',
+    github: 'https://github.com/Dhyan036',
+    githubHandle: '@Dhyan036',
     linkedin: 'https://www.linkedin.com/in/dhyanesh-mukundhan-101bb02a6',
     location: {
       department: 'Department of Robotics and Automation',
@@ -86,7 +86,7 @@ const AppConfig = (function () {
       // repeat it.
       connect: [
         { label: 'dhyaneshmukundhan@gmail.com', href: 'mailto:dhyaneshmukundhan@gmail.com', external: true },
-        { label: 'GitHub // @Dhyan036likdin', href: 'https://github.com/Dhyan036likdin', external: true },
+        { label: 'GitHub // @Dhyan036', href: 'https://github.com/Dhyan036', external: true },
         { label: 'LinkedIn Profile', href: 'https://www.linkedin.com/in/dhyanesh-mukundhan-101bb02a6', external: true },
         { label: 'Résumé', href: 'resume.html' },
         { label: 'Send a Message', href: 'contact.html' },
