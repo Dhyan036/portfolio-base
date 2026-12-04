@@ -64,6 +64,14 @@
       "assets/projects/m9x6-hexapod/m9x6-leg-assembly.webp",
       "assets/projects/m9x6-hexapod/m9x6-render.webp",
       "assets/projects/m9x6-hexapod/m9x6-prototype.webp"
+    ],
+    "documents": [
+      {
+        "file": "assets/projects/m9x6-hexapod/m9x6-landmine-sensing-paper.pdf",
+        "kind": "PDF",
+        "label": "Paper: ROS 2-based autonomous hexapod with distributed leg-based landmine sensing and custom servo feedback architecture",
+        "meta": "2026 · text edition"
+      }
     ]
   },
   {
@@ -141,6 +149,14 @@
     ],
     "images": [
       "assets/projects/autonomous-mobile-robot/amr-front.webp"
+    ],
+    "documents": [
+      {
+        "file": "assets/projects/autonomous-mobile-robot/amr-project-report.pdf",
+        "kind": "PDF",
+        "label": "Project report: Design and development of autonomous mobile robot for material handling application",
+        "meta": "April 2025 · text edition"
+      }
     ]
   },
   {
