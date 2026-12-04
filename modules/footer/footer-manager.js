@@ -27,8 +27,9 @@ const FooterManager = (function () {
               <div class="footer-brand" style="margin-bottom: 0;">${AppConfig.getNav().brand.label}</div>
             </div>
             <p class="footer-desc">
-              A working portfolio: projects, field notes and the photographs between
-              them. Everything you see is rendered from the files in <code>data/</code>.
+              Building machines, breaking things, figuring out how they work. A
+              collection of robotics projects, prototypes, research and field notes
+              documenting the journey from an idea to a working machine.
             </p>
           </div>
 
