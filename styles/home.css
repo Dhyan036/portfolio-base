@@ -1162,3 +1162,75 @@
     padding: 8px 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   INTERNSHIPS
+   -------------------------------------------------------------------------- */
+
+.home .intern-list {
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.home .intern-row {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  padding: clamp(24px, 3.2vw, 36px) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home .intern-years {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.home .intern-where {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.home .intern-body h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-text-main);
+}
+
+.home .intern-company {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.home .intern-points {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-left: 1.05em;
+}
+
+.home .intern-points li {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 620px) {
+  .home .intern-row { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}

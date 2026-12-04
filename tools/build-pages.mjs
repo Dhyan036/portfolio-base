@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 /**
- * PRERENDERED PAGES — one static page per project and per published field note
+ * PRERENDERED PAGES — one static page per project
  *
  *   node tools/build-pages.mjs
  *   node tools/build-pages.mjs --check
  *   node tools/build-pages.mjs --base-url=https://example.com/portfolio
  *
  * Link previews (LinkedIn, Slack, WhatsApp, Google) are built from the HTML the
- * crawler receives. project.html and journal-entry.html rewrite their <head> in
+ * crawler receives. project.html rewrites its <head> in
  * the browser, which those crawlers never run — so every pasted link showed the
  * same generic title.
  *
  * This bakes the metadata into real pages:
  *
  *   data/projects.json  ->  project-<slug>.html
- *   data/journal.json   ->  journal-<slug>.html
  *
  * The templates stay the source of truth for styles and scripts. Only the head
  * block between the build-pages markers, the body's data-page/data-slug
@@ -30,7 +29,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = path.join(ROOT, 'data');
 const PROJECT_TEMPLATE = path.join(ROOT, 'project.html');
-const ENTRY_TEMPLATE = path.join(ROOT, 'journal-entry.html');
 
 const args = new Set(process.argv.slice(2));
 const checkOnly = args.has('--check');
@@ -40,7 +38,7 @@ const FALLBACK_SITE_URL = 'https://dhyan036.github.io/portfolio-base';
 // ?v=2 keeps link previews off the cached copy of the old, undecodable card.
 const FALLBACK_IMAGE = 'images/og-image.jpg?v=3';
 const RASTER = /\.(jpe?g|png|webp|gif|avif)$/i;
-const GENERATED_RE = /^(project|journal)-[A-Za-z0-9._-]+\.html$/;
+const GENERATED_RE = /^project-[A-Za-z0-9._-]+\.html$/;
 const MARKER = 'tools/build-pages.mjs';
 
 /* ------------------------------------------------------------------ */
@@ -122,21 +120,6 @@ function projectImage(project) {
   if (exists(archived)) return archived;
   if (RASTER.test(project.image || '') && exists(project.image)) return project.image;
   return FALLBACK_IMAGE;
-}
-
-// Several journal covers are SVG, which social crawlers do not render. Fall back
-// to the project's archive photograph, then to the site image.
-function noteImage(entry, project) {
-  if (RASTER.test(entry.cover || '') && exists(entry.cover)) return entry.cover;
-  if (project) return projectImage(project);
-  return FALLBACK_IMAGE;
-}
-
-// Field notes get the same generated card: their photograph (or a blueprint
-// field when the cover is an SVG plate), the title and the standfirst.
-function noteCard(entry) {
-  const card = 'images/og/note-' + entry.slug + '.jpg';
-  return exists(card) ? card : null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -236,56 +219,6 @@ function projectPage(project, projects) {
   };
 }
 
-function notePage(entry, project) {
-  const slug = entry.slug;
-  if (!slug) return null;
-
-  const file = 'journal-' + slug + '.html';
-  const url = absolute(file);
-  const image = absolute(noteCard(entry) || noteImage(entry, project));
-  const description = clip(entry.summary || entry.subtitle || '', 300);
-  const published = isoDay(entry.date);
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: oneLine(entry.title),
-    description,
-    image,
-    url,
-    keywords: (entry.tags || []).join(', '),
-    author: { '@type': 'Person', name: oneLine(entry.author || 'Dhyanesh'), url: BASE },
-    publisher: { '@type': 'Person', name: 'Dhyanesh', url: BASE },
-    isPartOf: { '@type': 'Blog', name: 'Field Notes', url: BASE + '/journal.html' },
-  };
-  if (published) jsonLd.datePublished = published;
-
-  return {
-    kind: 'journal',
-    slug,
-    file,
-    title: `${oneLine(entry.title)} — Field Notes`,
-    ogTitle: oneLine(entry.title),
-    description,
-    url,
-    image,
-    imageAlt: oneLine(entry.coverAlt || entry.title),
-    type: 'article',
-    published,
-    jsonLd,
-    noscript: [
-      '    <noscript>',
-      '      <div class="container">',
-      `        <p class="mono text-muted">FIELD NOTE // ${esc(String(entry.category || 'Field note').toUpperCase())}</p>`,
-      `        <h1>${esc(entry.title)}</h1>`,
-      `        <p>${esc(entry.subtitle || entry.summary || '')}</p>`,
-      `        <p><a href="journal.html">Back to Field Notes &rarr;</a></p>`,
-      '      </div>',
-      '    </noscript>',
-    ].join('\n'),
-  };
-}
-
 /* ------------------------------------------------------------------ */
 /* Template rendering                                                  */
 /* ------------------------------------------------------------------ */
@@ -328,25 +261,13 @@ function build() {
   const projectsRaw = readJson('projects.json');
   const projects = Array.isArray(projectsRaw) ? projectsRaw : projectsRaw.projects || [];
 
-  const journalRaw = readJson('journal.json');
-  const entries = (journalRaw.entries || []).filter(
-    (entry) => entry && entry.slug && entry.title && entry.status === 'published'
-  );
-
   const projectTemplate = readTemplate(PROJECT_TEMPLATE);
-  const entryTemplate = readTemplate(ENTRY_TEMPLATE);
 
   const pages = [];
 
   projects.forEach((project) => {
     const page = projectPage(project, projects);
     if (page) pages.push({ page, template: projectTemplate, templateFile: PROJECT_TEMPLATE });
-  });
-
-  entries.forEach((entry) => {
-    const project = projects.find((candidate) => candidate.slug === entry.project) || null;
-    const page = notePage(entry, project);
-    if (page) pages.push({ page, template: entryTemplate, templateFile: ENTRY_TEMPLATE });
   });
 
   const expected = new Set(pages.map((item) => item.page.file));
@@ -385,8 +306,7 @@ const { pages, written, unchanged, stale } = build();
 
 const summary =
   `${pages.length} page${pages.length === 1 ? '' : 's'} ` +
-  `(${pages.filter((p) => p.page.kind === 'project').length} project, ` +
-  `${pages.filter((p) => p.page.kind === 'journal').length} field note) · ` +
+  `(${pages.filter((p) => p.page.kind === 'project').length} project) · ` +
   `${written.length} ${checkOnly ? 'stale' : 'written'} · ` +
   `${unchanged.length} unchanged · ${stale.length} removed`;
 

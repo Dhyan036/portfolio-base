@@ -2,7 +2,7 @@
   "name": "portfolio-base",
   "version": "1.0.0",
   "private": true,
-  "description": "Static engineering portfolio: project archive, timeline, skills, journal and photo wall.",
+  "description": "Static engineering portfolio: project archive, timeline, skills, internships and photo wall.",
   "scripts": {
     "cards": "node tools/make-share-cards.js",
     "gallery": "node tools/build-gallery.mjs",

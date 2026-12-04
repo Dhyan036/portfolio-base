@@ -1,6 +1,6 @@
 /**
  * DHYANESH PORTFOLIO — HOMEPAGE PLATFORM SECTIONS
- * Bench, selected work, journal teaser and skills index are rendered from
+ * Bench, selected work and skills index are rendered from
  * data files so the homepage stays curated without becoming hardcoded.
  */
 
@@ -111,27 +111,6 @@ const HomePlatform = (function () {
     }).join('') + '</div>';
   }
 
-  function renderJournal(entries, projects) {
-    const list = (entries || []).filter(function (entry) {
-      return entry && entry.slug && entry.title && !entry.template && entry.status === 'published';
-    }).sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); }).slice(0, 3);
-
-    if (!list.length) {
-      return '<div class="platform-empty platform-empty-journal">' +
-        '<div><span class="mono">Journal · 0 entries</span><p>The first field notes are being written — build logs, measurements and the parts that failed first.</p></div>' +
-        '<a href="journal.html">Open the journal &rarr;</a></div>';
-    }
-
-    return '<div class="home-journal">' + list.map(function (entry) {
-      const project = entry.project ? projects.find(function (candidate) { return candidate.slug === entry.project; }) : null;
-      return '<a class="home-note" href="journal-' + encodeURIComponent(entry.slug) + '.html">' +
-        '<span class="home-note-date">' + (entry.date ? fmt(entry.date) : 'Date not recorded') + '</span>' +
-        '<div><span class="home-note-kicker">' + esc(entry.category || 'Field note') + (project ? ' · ' + esc(project.shortTitle || project.title) : '') + '</span>' +
-        '<h3>' + esc(entry.title) + '</h3><p>' + esc(entry.summary || '') + '</p></div>' +
-        '<span class="home-note-arrow" aria-hidden="true">&rarr;</span></a>';
-    }).join('') + '</div>';
-  }
-
   function renderSkills(skills) {
     const categories = (skills && skills.categories) || [];
     if (!categories.length) return '<div class="platform-empty"><p>The skills index is empty.</p></div>';
@@ -149,34 +128,29 @@ const HomePlatform = (function () {
   async function init() {
     const bench = document.getElementById('bench-now-list');
     const selected = document.getElementById('selected-work');
-    const journal = document.getElementById('home-journal');
     const skills = document.getElementById('home-skills');
-    if (!bench && !selected && !journal && !skills) return;
+    if (!bench && !selected && !skills) return;
 
     try {
       const results = await Promise.all([
         DataStore.getProjects(),
         ContentStore.getHome(),
-        ContentStore.getJournal(),
         ContentStore.getSkills()
       ]);
       const projects = results[0];
       const home = results[1];
-      const entries = (results[2] && results[2].entries) || [];
-      const skillData = results[3];
+      const skillData = results[2];
 
       if (bench) bench.innerHTML = renderBench(projects);
       if (selected) selected.innerHTML = renderSelected(projects, home || {});
-      if (journal) journal.innerHTML = renderJournal(entries, projects);
       if (skills) skills.innerHTML = renderSkills(skillData);
 
       staggerRows(bench);
       staggerRows(selected);
-      staggerRows(journal);
       staggerRows(skills);
     } catch (error) {
       console.error('[HomePlatform] Unable to load structured content:', error);
-      const target = bench || selected || journal || skills;
+      const target = bench || selected || skills;
       if (target) target.innerHTML = '<p class="mono text-muted">Unable to load this section. Check the data files.</p>';
     }
   }

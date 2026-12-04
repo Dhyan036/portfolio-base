@@ -1,6 +1,6 @@
 /**
  * DHYANESH PORTFOLIO — CONTENT BLOCKS
- * Renders structured content (journal entries, future project sections) without
+ * Renders structured content (future project sections) without
  * trusting raw HTML. Every string is escaped; only known block types render.
  */
 

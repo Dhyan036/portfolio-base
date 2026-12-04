@@ -2,7 +2,7 @@
 
 A static, dependency-free engineering portfolio: home page, project archive and
 detail pages, a concurrent-project timeline, a skills matrix cross-linked to
-projects, a journal, an interactive photo-wall gallery, and a contact page.
+projects, internships, an interactive photo-wall gallery, and a contact page.
 
 No framework, no bundler, no build step. Content lives in `data/*.json`; the
 pages render it in the browser and can be deployed as-is to GitHub Pages.
@@ -37,7 +37,7 @@ npm install
 | Name, email, GitHub, LinkedIn, city, nav labels | `config/app.config.js` |
 | Page titles, descriptions, social preview URLs | each `*.html` `<head>` |
 | Projects | `data/projects.json` |
-| Journal entries | `data/journal.json` |
+| Internships | `index.html` (§4 Internships) and `education.html` |
 | Skills matrix | `data/skills.json` |
 | Education / awards ledger | `data/timeline.json` |
 | Homepage curation | `data/home.json` |
@@ -107,7 +107,7 @@ means ongoing and renders an open-ended bar on the timeline.
 Then, if you want the crawlable per-project pages and share cards:
 
 ```bash
-npm run pages     # writes project-<slug>.html and journal-<slug>.html
+npm run pages     # writes project-<slug>.html
 npm run cards     # writes images/og/*.jpg (needs project photos)
 ```
 
@@ -139,13 +139,11 @@ Videos: add a `videos.txt` to a project folder, one per line —
 
 ---
 
-## 5. Journal
+## 5. Internships
 
-Entries in `data/journal.json` support `paragraph`, `heading`, `list`, `image`,
-`image-grid`, `table`, `code`, `callout`, `quote`, `video`, `references` and
-`divider` blocks. Only entries with `"status": "published"` render; the featured
-note is the latest entry with `"featured": true`. `journal-entry.html?template=1`
-previews every block type without publishing anything.
+Roles are written as markup rather than JSON: the home page summarises them in
+the `#internships` section, and `education.html` repeats them in full under
+"Previous experience". Update both when a role changes.
 
 ---
 
@@ -165,19 +163,17 @@ markup, oversized images and share cards. Run it before you push.
 ## 7. Layout of the repository
 
 ```
-index.html              home: about, bench, selected work, timeline, notes, skills, gallery, education
+index.html              home: about, bench, selected work, timeline, internships, skills, gallery, education
 projects.html           filterable archive (featured rows + compact list)
 project.html            detail template, rendered from ?slug=
 timeline.html           concurrent-project Gantt + milestone ledger
 skills.html             disciplines cross-linked to projects
-journal.html            field-note index
-journal-entry.html      article view, rendered from ?slug=
 gallery.html            interactive photo wall
 education.html          qualifications, training and coursework
 contact.html            direct channels + contact form
 404.html                not-found page
 config/                 app.config.js (identity, nav, gallery knobs) + design tokens
-data/                   projects, journal, skills, timeline, home, gallery + loaders
+data/                   projects, skills, timeline, home, gallery + loaders
 css/ styles/            the design system
 modules/                one module per feature (header, footer, gallery, timeline, ...)
 js/                     bootstrap and page glue

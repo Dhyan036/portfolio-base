@@ -7,7 +7,6 @@
  * the site.
  *
  *   data/projects.json  ->  images/og/project-<slug>.jpg
- *   data/journal.json   ->  images/og/note-<slug>.jpg
  *
  * CENTRE-SAFE LAYOUT
  * Telegram and Twitter show the whole 1.91:1 rectangle. WhatsApp does not: its
@@ -329,51 +328,16 @@ async function buildProjectCard(project, index) {
   if (kb > 300) console.warn('  ! over 300 KB — unfurlers may skip it');
 }
 
-async function buildNoteCard(entry, index) {
-  const kicker = 'FIELD NOTE // ' + oneLine(entry.category || 'Field Notes').toUpperCase();
-  const title = fitTitle(entry.title || '', [
-    [46, 52],
-    [42, 48],
-    [38, 43],
-  ], TEXT_MAX_WIDTH, 4);
-  const body = fitBody(entry.subtitle || entry.summary || '', 15, 26, 0.6, 3);
-
-  const out = path.join(OUT_DIR, `note-${entry.slug}.jpg`);
-  const kb = await renderCard({
-    out,
-    kicker,
-    title,
-    body,
-    photo: notePhotoSource(entry),
-  });
-
-  console.log(
-    `Wrote ${path.relative(ROOT, out).split(path.sep).join('/')} ` +
-      `(${String(index).padStart(2, '0')} ${title.lines.slice(0, 2).join(' ')}, ${W}x${H}, ${kb} KB)`
-  );
-  if (kb > 300) console.warn('  ! over 300 KB — unfurlers may skip it');
-}
-
 (async () => {
   const projectsRaw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/projects.json'), 'utf8'));
   const projects = (Array.isArray(projectsRaw) ? projectsRaw : projectsRaw.projects || []).filter(
     (project) => project && project.slug
   );
 
-  const journalRaw = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/journal.json'), 'utf8'));
-  const entries = (journalRaw.entries || []).filter(
-    (entry) => entry && entry.slug && entry.title && entry.status === 'published'
-  );
-
   let n = 0;
   for (const project of projects) await buildProjectCard(project, ++n);
 
-  let m = 0;
-  for (const entry of entries) await buildNoteCard(entry, ++m);
-
-  console.log(
-    `Wrote ${n} project card${n === 1 ? '' : 's'} and ${m} field-note card${m === 1 ? '' : 's'}.`
-  );
+  console.log(`Wrote ${n} project card${n === 1 ? '' : 's'}.`);
 })().catch((err) => {
   console.error(err);
   process.exit(1);

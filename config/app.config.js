@@ -23,7 +23,7 @@ const AppConfig = (function () {
   const SITE = {
     title: 'Dhyanesh — Engineering Portfolio',
     defaultTitle: 'Dhyanesh — Engineering Portfolio',
-    description: 'Portfolio of Dhyanesh: projects, field notes and the process behind them.',
+    description: 'Portfolio of Dhyanesh: projects, internships and the process behind them.',
     url: 'https://dhyan036.github.io/portfolio-base',
     ogImage: 'images/og-image.jpg',
     twitterCard: 'summary_large_image',
@@ -68,9 +68,8 @@ const AppConfig = (function () {
       { label: 'Timeline', href: 'timeline.html', priority: 3 },
       { label: 'Gallery', href: 'gallery.html', priority: 4 },
       { label: 'Skills', href: 'skills.html', priority: 5 },
-      { label: 'Journal', href: 'journal.html', priority: 6 },
-      { label: 'Education', href: 'education.html', priority: 7 },
-      { label: 'Contact', href: 'contact.html', priority: 8 },
+      { label: 'Education', href: 'education.html', priority: 6 },
+      { label: 'Contact', href: 'contact.html', priority: 7 },
     ],
     brand: {
       label: 'DHYANESH',
