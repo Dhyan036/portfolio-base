@@ -12,7 +12,7 @@ const AppConfig = (function () {
   const APP = {
     name: 'Portfolio Base',
     version: '1.0.0',
-    author: 'Dhyanesh',
+    author: 'Dhyanesh Mukundhan',
     description: 'Engineering Portfolio',
     baseUrl: window.location.origin + window.location.pathname.replace(/\/[^\/]+$/, '') || '.',
   };
@@ -21,9 +21,9 @@ const AppConfig = (function () {
   // `url` is the absolute address the site is published at: it feeds the
   // canonical and og:url tags, so update it after your first deploy.
   const SITE = {
-    title: 'Dhyanesh — Engineering Portfolio',
-    defaultTitle: 'Dhyanesh — Engineering Portfolio',
-    description: 'Portfolio of Dhyanesh: projects, internships and the process behind them.',
+    title: 'Dhyanesh Mukundhan — Engineering Portfolio',
+    defaultTitle: 'Dhyanesh Mukundhan — Engineering Portfolio',
+    description: 'Portfolio of Dhyanesh Mukundhan: projects, internships and the process behind them.',
     url: 'https://dhyan036.github.io/portfolio-base',
     ogImage: 'images/og-image.jpg',
     twitterCard: 'summary_large_image',
@@ -31,7 +31,7 @@ const AppConfig = (function () {
 
   // Author information
   const AUTHOR = {
-    name: 'Dhyanesh',
+    name: 'Dhyanesh Mukundhan',
     fullName: 'Dhyanesh Mukundhan',
     email: 'dhyaneshmukundhan@gmail.com',
     github: 'https://github.com/Dhyan036likdin',
@@ -73,7 +73,7 @@ const AppConfig = (function () {
       { label: 'Contact', href: 'contact.html', priority: 8 },
     ],
     brand: {
-      label: 'DHYANESH',
+      label: 'DHYANESH MUKUNDHAN',
       href: 'index.html',
     },
   };

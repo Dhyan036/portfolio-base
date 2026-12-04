@@ -144,13 +144,13 @@ function metaBlock(page) {
     `  <meta property="og:url" content="${esc(page.url)}">`,
     `  <meta property="og:image" content="${esc(page.image)}">`,
     `  <meta property="og:image:alt" content="${esc(page.imageAlt)}">`,
-    '  <meta property="og:site_name" content="Dhyanesh">',
+    '  <meta property="og:site_name" content="Dhyanesh Mukundhan">',
     '  <meta property="og:locale" content="en_IN">',
   ];
 
   if (page.published) {
     lines.push(`  <meta property="article:published_time" content="${esc(page.published)}">`);
-    lines.push('  <meta property="article:author" content="Dhyanesh">');
+    lines.push('  <meta property="article:author" content="Dhyanesh Mukundhan">');
   }
 
   lines.push('  <meta name="twitter:card" content="summary_large_image">');
@@ -185,7 +185,7 @@ function projectPage(project, projects) {
     image,
     url,
     keywords: (project.tags || []).join(', '),
-    author: { '@type': 'Person', name: 'Dhyanesh', url: BASE },
+    author: { '@type': 'Person', name: 'Dhyanesh Mukundhan', url: BASE },
     isPartOf: { '@type': 'CollectionPage', name: 'Engineering project archive', url: BASE + '/projects.html' },
   };
   if (published) jsonLd.datePublished = published;
@@ -195,7 +195,7 @@ function projectPage(project, projects) {
     kind: 'project',
     slug,
     file,
-    title: `${oneLine(project.title)} — Dhyanesh`,
+    title: `${oneLine(project.title)} — Dhyanesh Mukundhan`,
     ogTitle: oneLine(project.title),
     description,
     url,

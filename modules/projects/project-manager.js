@@ -313,7 +313,7 @@ const ProjectManager = (function () {
       }
 
       // Update page title
-      document.title = `${project.title} — Dhyanesh`;
+      document.title = `${project.title} — Dhyanesh Mukundhan`;
 
       // The documented address is ?slug=; point crawlers at the prerendered
       // page, which ships the same content as static metadata. A prerendered
