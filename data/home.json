@@ -3,6 +3,7 @@
   "bench": { "status": "Active" },
   "selected": [
     { "slug": "m9x6-hexapod", "image": "assets/projects/m9x6-hexapod/m9x6-prototype.webp" },
+    { "slug": "m9x6-pcb", "image": "assets/projects/m9x6-pcb/m9x6-pcb-board.webp" },
     { "slug": "autonomous-mobile-robot", "image": "assets/projects/autonomous-mobile-robot/amr-side.webp" },
     { "slug": "smart-inspection-robot", "image": "assets/projects/smart-inspection-robot/sir-camera-view.webp" },
     { "slug": "masr-minimally-actuated-serial-robot", "image": "assets/projects/masr-minimally-actuated-serial-robot/masr-render.webp" },

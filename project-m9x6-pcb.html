@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+(function(){
+  try {
+    var k = "portfolio-theme";
+    var v = localStorage.getItem(k);
+    if (v !== "light" && v !== "dark") {
+      v = "light";
+      try { localStorage.setItem(k, v); } catch(e) {}
+    }
+    if (v === "light") {
+      document.documentElement.setAttribute("data-theme","light");
+    }
+  } catch(e) {
+    document.documentElement.setAttribute("data-theme","light");
+  }
+})();
+</script>
+    <meta name="generator" content="tools/build-pages.mjs">
+  <title>M9X6 PCB — Hexapod Control and Inductive Sensing Board — Dhyanesh</title>
+  <meta name="description" content="The carrier board that ties M9X6 together. A Raspberry Pi Pico 2 sits at the top of a hexagonal ring carrying thirty-two servo channels, twenty analog feedback inputs, eight inductive sensing channels and an IMU, with eighteen leg sockets facing outward — the wiring that used to fan across the…">
+  <link rel="canonical" href="https://dhyan036.github.io/portfolio-base/project-m9x6-pcb.html">
+
+  <meta property="og:title" content="M9X6 PCB — Hexapod Control and Inductive Sensing Board">
+  <meta property="og:description" content="The carrier board that ties M9X6 together. A Raspberry Pi Pico 2 sits at the top of a hexagonal ring carrying thirty-two servo channels, twenty analog feedback inputs, eight inductive sensing channels and an IMU, with eighteen leg sockets facing outward — the wiring that used to fan across the…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dhyan036.github.io/portfolio-base/project-m9x6-pcb.html">
+  <meta property="og:image" content="https://dhyan036.github.io/portfolio-base/assets/projects/m9x6-pcb/m9x6-pcb-board.webp">
+  <meta property="og:image:alt" content="M9X6 PCB">
+  <meta property="og:site_name" content="Dhyanesh">
+  <meta property="og:locale" content="en_IN">
+  <meta property="article:published_time" content="2026-10-01">
+  <meta property="article:author" content="Dhyanesh">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="M9X6 PCB — Hexapod Control and Inductive Sensing Board">
+  <meta name="twitter:description" content="The carrier board that ties M9X6 together. A Raspberry Pi Pico 2 sits at the top of a hexagonal ring carrying thirty-two servo channels, twenty analog feedback inputs, eight inductive sensing channels and an IMU, with eighteen leg sockets facing outward — the wiring that used to fan across the…">
+  <meta name="twitter:image" content="https://dhyan036.github.io/portfolio-base/assets/projects/m9x6-pcb/m9x6-pcb-board.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"M9X6 PCB — Hexapod Control and Inductive Sensing Board","description":"The carrier board that ties M9X6 together. A Raspberry Pi Pico 2 sits at the top of a hexagonal ring carrying thirty-two servo channels, twenty analog feedback inputs, eight inductive sensing channels and an IMU, with eighteen leg sockets facing outward — the wiring that used to fan across the…","image":"https://dhyan036.github.io/portfolio-base/assets/projects/m9x6-pcb/m9x6-pcb-board.webp","url":"https://dhyan036.github.io/portfolio-base/project-m9x6-pcb.html","keywords":"PCB Design, Embedded, Electronics, Servo Control, Inductive Sensing","author":{"@type":"Person","name":"Dhyanesh","url":"https://dhyan036.github.io/portfolio-base"},"isPartOf":{"@type":"CollectionPage","name":"Engineering project archive","url":"https://dhyan036.github.io/portfolio-base/projects.html"},"datePublished":"2026-10-01","dateModified":"2026-10-01"}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2026-12-06">
+  <link rel="stylesheet" href="config/design-tokens.css?v=2026-11-15">
+  <link rel="stylesheet" href="styles/platform.css?v=2026-12-03">
+  <!-- Global typography system -->
+  <link rel="stylesheet" href="styles/readability.css?v=2026-11-16">
+</head>
+<body class="doc-page platform-page" data-page="project" data-slug="m9x6-pcb">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header id="site-header"></header>
+
+  <main id="main-content">
+    <div class="container">
+      <article id="project-detail-container" aria-label="Project technical documentation">
+        <div style="padding: 48px 0; text-align: center;">
+          <p class="mono text-muted">LOADING PROJECT DOCUMENTATION&hellip;</p>
+        </div>
+      </article>
+    </div>
+      <noscript>
+      <div class="container">
+        <p class="mono text-muted">PROJECT DOCUMENTATION // M9X6-PCB</p>
+        <h1>M9X6 PCB — Hexapod Control and Inductive Sensing Board</h1>
+        <p class="mono-spec">RP2350 // 32 SERVO CHANNELS // 8 INDUCTIVE CHANNELS</p>
+        <p>The carrier board that ties M9X6 together. A Raspberry Pi Pico 2 sits at the top of a hexagonal ring carrying thirty-two servo channels, twenty analog feedback inputs, eight inductive sensing channels and an IMU, with eighteen leg sockets facing outward — the wiring that used to fan across the robot collapsed onto one board.</p>
+        <p><a href="projects.html">Browse the project archive &rarr;</a></p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="config/app.config.js?v=2026-11-25b"></script>
+  <script src="data/data-store.js?v=2026-11-15"></script>
+  <script src="modules/theme/theme-manager.js?v=2026-12-02"></script>
+  <script src="modules/header/header-manager.js?v=2026-12-06"></script>
+  <script src="modules/footer/footer-manager.js?v=2026-12-02"></script>
+  <script src="modules/reveal/reveal-manager.js?v=2026-11-15"></script>
+  <script src="modules/content/blocks.js?v=2026-11-18"></script>
+  <script src="modules/projects/project-detail-renderer.js?v=2026-11-15"></script>
+  <script src="modules/gallery/lightbox.js?v=2026-11-15"></script>
+  <script src="modules/projects/project-manager.js?v=2026-11-15"></script>
+  <script src="js/app.js?v=2026-11-15"></script>
+</body>
+</html>

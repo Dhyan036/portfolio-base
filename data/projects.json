@@ -75,6 +75,78 @@
     ]
   },
   {
+    "id": 7,
+    "slug": "m9x6-pcb",
+    "title": "M9X6 PCB — Hexapod Control and Inductive Sensing Board",
+    "shortTitle": "M9X6 PCB",
+    "category": "Electronics",
+    "start": "2026-10",
+    "end": null,
+    "updated": "2026-12-02",
+    "status": "Active",
+    "featuredRank": 2,
+    "tags": [
+      "PCB Design",
+      "Embedded",
+      "Electronics",
+      "Servo Control",
+      "Inductive Sensing"
+    ],
+    "skills": [
+      "EasyEDA",
+      "PCB Design",
+      "UART/SPI/I2C"
+    ],
+    "summary": "The carrier board that ties M9X6 together. A Raspberry Pi Pico 2 sits at the top of a hexagonal ring carrying thirty-two servo channels, twenty analog feedback inputs, eight inductive sensing channels and an IMU, with eighteen leg sockets facing outward — the wiring that used to fan across the robot collapsed onto one board.",
+    "monoSpec": "RP2350 // 32 SERVO CHANNELS // 8 INDUCTIVE CHANNELS",
+    "image": "assets/projects/m9x6-pcb/m9x6-pcb-board.webp",
+    "archiveImage": "assets/projects/m9x6-pcb/m9x6-pcb-board.webp",
+    "thumbImage": "assets/projects/m9x6-pcb/m9x6-pcb-board.webp",
+    "specs": {
+      "Board": "Hexagonal ring, open centre",
+      "Main Controller": "Raspberry Pi Pico 2 (RP2350) on headers",
+      "Servo PWM": "2 × PCA9685PW — 32 channels",
+      "Actuator Feedback": "5 × ADS1115 — 20 analog inputs, 16-bit",
+      "Inductive Sensing": "2 × LDC1614 — 8 channels",
+      "IMU": "BMI270",
+      "Leg Connectors": "18 × 4-pin JST-PH (coxa, femur, tibia)",
+      "Auxiliary": "6 × 2-pin JST-XH legs, 2 × 3-pin and 2 × 2-pin sensor headers",
+      "Power": "3-way 5.0 mm screw terminal",
+      "Bus": "Two I2C buses (SDA/SCL and SDA2/SCL2)",
+      "EDA": "EasyEDA",
+      "Revision": "V1.0 · updated December 2026"
+    },
+    "problem": "M9X6's eighteen servos, twenty feedback lines, six sensing coils and two I2C buses had been spread across breakouts, jumper wires and a stack of modules in the middle of the robot. Every leg added another harness, and nothing about that arrangement was going to survive being carried, flexed and repaired.",
+    "architecture": "The board is a carrier rather than a controller. The Pico 2 sits on headers at the top of the ring while everything else is routed around it: power in through a 5.0 mm screw terminal, then distributed round the ring. Two PCA9685PW expanders take sixteen servo channels each, five ADS1115 convert the potentiometer wipers, and two LDC1614 drive and read the inductive coils. The servo expanders and the analog front end sit on separate I2C buses so one cannot stall the other.",
+    "mechanical": "The outline is a hexagonal ring with an open centre, so the board can sit around the body instead of being bolted beside it. Eighteen 4-pin JST-PH sockets face outward around the perimeter in leg order, and the spiral coil footprints sit at the top and bottom edges of the ring. The open middle keeps the body, battery and the Pico's own connectors reachable.",
+    "electronicsFirmware": "The RP2350 runs the real-time side of the machine: PWM frames out to both PCA9685s, ADC reads back from the ADS1115s, coil readings from the LDC1614s, and the BMI270 over SPI. Series resistors sit on the PWM lines and ferrite beads on the supply rails to keep switching noise out of the analog front end, every I2C pair carries its own pull-ups, and status LEDs mark each rail so a dead channel is visible before a multimeter comes out.",
+    "control": "This board is the layer the servo loop depends on. The Pico writes eighteen PWM targets, reads back eighteen potentiometer voltages and compares commanded against measured position without the Pi in the path. The LDC1614s keep sampling coil frequency shifts continuously, so the sensing front end does not stop while the legs are moving.",
+    "results": "Schematic and layout are complete at V1.0 in EasyEDA — schematic drawn in October 2026 and the board layout updated in December 2026. The ring carries eighteen servo sockets, 32 PWM channels, 20 ADC inputs and 8 inductive channels with the IMU and power entry, replacing the module stack the hexapod started with.",
+    "currentFocus": "Revision V1.0 — schematic and layout last updated December 2026.",
+    "futureWork": "Every controller on the ring is still a footprint for a breakout module; a later revision could mount the ICs directly on the board and cut the stack height further.",
+    "milestones": [
+      {
+        "date": "2026-10",
+        "type": "Design",
+        "label": "Schematic V1.0",
+        "description": "Drew the hexapod carrier in EasyEDA: Pico 2 on headers, two PCA9685 expanders, five ADS1115, two LDC1614, the IMU and eighteen servo sockets."
+      },
+      {
+        "date": "2026-12",
+        "type": "Layout",
+        "label": "Ring Layout Updated",
+        "description": "Placed the servo sockets around the hexagon and the six coil footprints along the top and bottom edges of the ring."
+      }
+    ],
+    "buildLog": [],
+    "repo": "",
+    "video": "",
+    "links": [],
+    "images": [
+      "assets/projects/m9x6-pcb/m9x6-pcb-board.webp"
+    ]
+  },
+  {
     "id": 3,
     "slug": "autonomous-mobile-robot",
     "title": "Autonomous Mobile Robot — Material Handling Application",
@@ -84,7 +156,7 @@
     "end": "2025-05",
     "updated": "2025-05-31",
     "status": "Completed",
-    "featuredRank": 2,
+    "featuredRank": 3,
     "tags": [
       "Robotics",
       "Autonomous Navigation",
@@ -169,7 +241,7 @@
     "end": "2024-12",
     "updated": "2025-02-28",
     "status": "Completed",
-    "featuredRank": 3,
+    "featuredRank": 4,
     "tags": [
       "Robotics",
       "Industrial Automation",
@@ -294,7 +366,7 @@
     "end": "2026-11",
     "updated": "2026-12-02",
     "status": "Completed",
-    "featuredRank": 4,
+    "featuredRank": 5,
     "tags": [
       "Robotics",
       "Minimally Actuated",
@@ -360,7 +432,7 @@
     "end": null,
     "updated": "2026-12-04",
     "status": "Active",
-    "featuredRank": 5,
+    "featuredRank": 6,
     "tags": [
       "Robotics",
       "Swarm Robotics",
